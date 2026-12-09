@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ミリシタ アイドルあてゲーム｜765PRO LIVE THEATER</title>
+<meta name="description" content="765プロライブ劇場 全52名のプロフィールからアイドルを当てる非公式ファンメイドクイズ！少ないヒントで正解してSSランクを目指そう！">
+<meta property="og:title" content="ミリシタ アイドルあてゲーム｜全52名プロフィールクイズ">
+<meta property="og:description" content="少ないヒントで正解するほど高ランク！765プロライブ劇場 全52名収録のアイドルあてクイズ。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ff2b7a">
+<style>
+  :root {
+    --princess: #ff2b7a;
+    --princess-light: #fff0f6;
+    --princess-border: #ffb3d0;
+    --fairy: #2d6bff;
+    --fairy-light: #eef4ff;
+    --fairy-border: #a9c5ff;
+    --angel: #f59e0b;
+    --angel-light: #fffbeb;
+    --angel-border: #fde08a;
+
+    --bg: #f8f6fc;
+    --surface: #ffffff;
+    --text: #1e2433;
+    --text-muted: #64708a;
+    --border: #e5e8f0;
+    --shadow-sm: 0 2px 8px rgba(30, 36, 51, 0.06);
+    --shadow-md: 0 8px 24px rgba(30, 36, 51, 0.09);
+    --shadow-lg: 0 18px 44px rgba(30, 36, 51, 0.18);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255, 43, 122, 0.09), transparent 36%),
+      radial-gradient(circle at 88% 10%, rgba(45, 107, 255, 0.09), transparent 36%),
+      radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.10), transparent 42%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100dvh;
+    line-height: 1.5;
+    padding-bottom: 48px;
+    touch-action: manipulation;
+  }
+
+  body.sheet-open,
+  body.modal-open {
+    overflow: hidden;
+  }
+
+  /* Top 3-attribute theater ribbon */
+  .theater-ribbon {
+    height: 5px;
+    background: linear-gradient(90deg, var(--princess) 0%, var(--princess) 33.33%, var(--fairy) 33.33%, var(--fairy) 66.66%, var(--angel) 66.66%, var(--angel) 100%);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 18px 0;
+  }
+
+  /* Header */
+  header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-emblem {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--princess), var(--fairy) 52%, var(--angel));
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    box-shadow: 0 6px 16px rgba(255, 43, 122, 0.25);
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+  }
+
+  .brand p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: #f1f3f9;
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    padding: 8px 14px;
+    min-height: 36px;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .mode-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .stats-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8f9fd;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .stats-pill strong {
+    color: var(--text);
+    font-weight: 800;
+  }
+
+  /* Status Bar (sticks cleanly on mobile) */
+  .status-bar {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .status-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .challenge-progress {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: #eef4ff;
+    color: var(--fairy);
+    border: 1px solid var(--fairy-border);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .challenge-progress.show {
+    display: inline-flex;
+  }
+
+  .hint-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+  }
+
+  .hint-meter-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .meter-track {
+    height: 8px;
+    background: #eceff6;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--princess), var(--fairy), var(--angel));
+    transition: width 0.35s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  /* Realtime Rank Badge */
+  .rank-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    border-radius: 13px;
+    border: 1.5px solid var(--border);
+    background: #fbfcff;
+  }
+
+  .rank-preview-label {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 9px;
+    font-weight: 900;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    transition: transform 0.2s ease, background 0.25s ease;
+  }
+
+  .rank-SS { background: linear-gradient(135deg, #ff2b7a, #ffb800, #2d6bff); }
+  .rank-S  { background: linear-gradient(135deg, #f59e0b, #f97316); }
+  .rank-A  { background: linear-gradient(135deg, #ff2b7a, #ec4899); }
+  .rank-B  { background: linear-gradient(135deg, #2d6bff, #06b6d4); }
+  .rank-C  { background: linear-gradient(135deg, #10b981, #14b8a6); }
+  .rank-D  { background: linear-gradient(135deg, #64748b, #94a3b8); }
+  .rank-E  { background: linear-gradient(135deg, #475569, #334155); }
+
+  .status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 15px;
+    min-height: 44px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--princess), #ff5c97);
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(255, 43, 122, 0.25);
+  }
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 7px 18px rgba(255, 43, 122, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-answer {
+    background: linear-gradient(135deg, var(--fairy), #4f86ff);
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(45, 107, 255, 0.25);
+  }
+
+  .btn-secondary {
+    background: #f1f4fa;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover:not(:disabled) { background: #e7ecf7; }
+
+  .btn-x {
+    background: #14171a;
+    color: #fff;
+  }
+  .btn-x:hover:not(:disabled) { background: #2c333a; }
+
+  .btn-danger-ghost {
+    background: #fff5f7;
+    color: #d91c5c;
+    border: 1px solid #ffd1df;
+  }
+  .btn-danger-ghost:hover:not(:disabled) { background: #ffe4ed; }
+
+  /* Main 2-column layout (PC) */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .panel-title {
+    font-size: 1rem;
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .panel-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Hint Cards Grid — Auto-height so long text NEVER clips */
+  .hints-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hint-card {
+    position: relative;
+    min-height: 82px;
+    border-radius: 14px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    border: 1.5px dashed #c8d3eb;
+    background: linear-gradient(145deg, #f8faff, #eef2fb);
+    align-items: center;
+    text-align: center;
+  }
+
+  .hint-card:not(.revealed):hover {
+    border-color: var(--princess);
+    background: linear-gradient(145deg, #fff5f9, #f5f0ff);
+    transform: translateY(-2px);
+  }
+
+  .hint-card:not(.revealed):active {
+    transform: scale(0.97);
+  }
+
+  .hint-card.revealed {
+    cursor: default;
+    border-style: solid;
+    border-color: #dbe2f2;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(30, 36, 51, 0.05);
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    animation: cardReveal 0.34s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @keyframes cardReveal {
+    0% { opacity: 0.4; transform: scale(0.94); }
+    60% { transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .hint-card.just-opened {
+    border-color: var(--princess);
+    box-shadow: 0 0 0 3px rgba(255, 43, 122, 0.14);
+  }
+
+  .hint-order {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #7c89a6;
+    background: #fff;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid #e1e7f5;
+    margin-bottom: 4px;
+  }
+
+  .hint-front-label {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .hint-tap {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .hint-back-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+
+  .hint-back-value {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text);
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+
+  .type-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .type-Princess { background: var(--princess-light); color: var(--princess); border: 1px solid var(--princess-border); }
+  .type-Fairy    { background: var(--fairy-light); color: var(--fairy); border: 1px solid var(--fairy-border); }
+  .type-Angel    { background: var(--angel-light); color: #b45309; border: 1px solid var(--angel-border); }
+
+  /* Mobile secondary buttons under hints */
+  .mobile-sub-actions {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  /* Rank Legend */
+  .rank-legend {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f8f9fd;
+    border: 1px solid var(--border);
+    padding: 3px 7px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  .legend-dot {
+    padding: 1px 6px;
+    border-radius: 5px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.7rem;
+  }
+
+  /* Answer Panel / Mobile Slide-up Sheet */
+  .sheet-backdrop {
+    display: none;
+  }
+
+  .sheet-handle-bar,
+  .sheet-close-btn,
+  .sheet-hints-strip {
+    display: none;
+  }
+
+  .feedback-toast {
+    display: none;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    animation: shake 0.36s ease;
+    line-height: 1.4;
+  }
+  .feedback-toast.show { display: block; }
+  .feedback-toast.wrong {
+    background: #fff1f4;
+    border: 1px solid #fecdd8;
+    color: #c81e53;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  .search-box {
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  /* 16px prevents iOS Safari auto-zoom on focus */
+  .search-input {
+    width: 100%;
+    padding: 11px 40px 11px 14px;
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    font-size: 16px;
+    font-family: inherit;
+    background: #fbfcff;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .search-input:focus {
+    border-color: var(--fairy);
+    box-shadow: 0 0 0 3px rgba(45, 107, 255, 0.14);
+    background: #fff;
+  }
+
+  .clear-search {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: #e9edf7;
+    color: var(--text-muted);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .clear-search.show { display: flex; }
+
+  .filter-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .filter-tab {
+    border: 1.5px solid var(--border);
+    background: #f8f9fd;
+    color: var(--text-muted);
+    padding: 8px 4px;
+    min-height: 38px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+
+  .filter-tab.active[data-type="ALL"] { background: var(--text); color: #fff; border-color: var(--text); }
+  .filter-tab.active[data-type="Princess"] { background: var(--princess); color: #fff; border-color: var(--princess); }
+  .filter-tab.active[data-type="Fairy"] { background: var(--fairy); color: #fff; border-color: var(--fairy); }
+  .filter-tab.active[data-type="Angel"] { background: var(--angel); color: #fff; border-color: var(--angel); }
+
+  .idol-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    max-height: 460px;
+    overflow-y: auto;
+    padding-right: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .idol-list::-webkit-scrollbar { width: 6px; }
+  .idol-list::-webkit-scrollbar-thumb { background: #d5dce9; border-radius: 999px; }
+
+  .idol-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 10px;
+    min-height: 48px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+    font-family: inherit;
+    color: var(--text);
+  }
+
+  .idol-btn:hover:not(:disabled) {
+    border-color: var(--fairy);
+    background: #f6f9ff;
+    transform: translateY(-1px);
+  }
+
+  .idol-btn:active:not(:disabled) {
+    transform: scale(0.98);
+    background: #eef4ff;
+  }
+
+  .idol-btn.eliminated {
+    opacity: 0.36;
+    text-decoration: line-through;
+    background: #f5f6fa;
+    cursor: not-allowed;
+  }
+
+  .attr-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-Princess { background: var(--princess); }
+  .dot-Fairy    { background: var(--fairy); }
+  .dot-Angel    { background: var(--angel); }
+
+  .idol-btn-text {
+    min-width: 0;
+  }
+
+  .idol-btn-name {
+    font-size: 0.88rem;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .idol-btn-kana {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .empty-list {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 32px 12px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  /* Mobile Fixed Bottom Thumb Dock (Hidden on PC) */
+  .mobile-dock {
+    display: none;
+  }
+
+  /* Footer */
+  .site-footer {
+    text-align: center;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-top: 24px;
+    padding: 0 12px;
+  }
+
+  /* Result Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 23, 38, 0.58);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 120;
+  }
+
+  .modal-backdrop.show {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal {
+    background: #fff;
+    border-radius: 22px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 22px 20px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+    animation: popUp 0.26s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @keyframes popUp {
+    from { opacity: 0; transform: translateY(18px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .result-hero {
+    text-align: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .rank-stamp {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 22px;
+    color: #fff;
+    font-weight: 900;
+    margin-bottom: 10px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+    animation: stampDrop 0.42s cubic-bezier(.18, .89, .32, 1.28);
+  }
+
+  @keyframes stampDrop {
+    0% { opacity: 0; transform: scale(2.0) rotate(-14deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .rank-stamp-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    opacity: 0.9;
+  }
+
+  .rank-stamp-grade {
+    font-size: 2.15rem;
+    line-height: 1.05;
+  }
+
+  .result-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
+  .result-idol-name {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin: 4px 0 6px;
+    letter-spacing: 0.03em;
+  }
+
+  .result-meta {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .profile-table {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+
+  .profile-cell {
+    background: #f8f9fd;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+
+  .profile-cell-k {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
+  .profile-cell-v {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .challenge-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f8f9fd;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 0.86rem;
+  }
+
+  .summary-row-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 800;
+    min-width: 0;
+  }
+
+  .summary-row-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .mini-rank {
+    padding: 2px 8px;
+    border-radius: 7px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.78rem;
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    position: sticky;
+    bottom: -22px;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #fff 18%, #fff 100%);
+    padding: 14px 0 4px;
+    margin: 0 -4px;
+  }
+
+  .modal-actions .btn {
+    flex: 1 1 170px;
+    min-height: 46px;
+    font-size: 0.92rem;
+  }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  /* =========================================================
+     MOBILE & TABLET OPTIMIZATION (<= 900px)
+     ========================================================= */
+  @media (max-width: 900px) {
+    body {
+      padding-bottom: calc(92px + var(--safe-bottom));
+    }
+
+    .container {
+      padding: 10px 12px 0;
+    }
+
+    header {
+      padding: 12px 14px;
+      border-radius: 16px;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      font-size: 16px;
+      border-radius: 11px;
+    }
+
+    .brand h1 {
+      font-size: 1.02rem;
+    }
+
+    .brand p {
+      font-size: 0.72rem;
+    }
+
+    .header-controls {
+      width: 100%;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mode-switch {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .mode-btn {
+      padding: 7px 8px;
+      font-size: 0.8rem;
+    }
+
+    .stats-pill {
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      gap: 6px;
+    }
+
+    /* Compact Sticky Status Bar on Mobile */
+    .status-bar {
+      position: sticky;
+      top: 5px;
+      z-index: 40;
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(30, 36, 51, 0.08);
+    }
+
+    .status-left {
+      width: 100%;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hint-meter {
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .rank-preview {
+      padding: 4px 8px;
+      gap: 8px;
+    }
+
+    .rank-preview-label {
+      font-size: 0.68rem;
+    }
+
+    .rank-badge {
+      min-width: 40px;
+      height: 30px;
+      font-size: 1rem;
+      padding: 0 8px;
+    }
+
+    /* Hide desktop action buttons in status bar (moved to thumb dock & under hints) */
+    .status-actions {
+      display: none;
+    }
+
+    .main-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .panel {
+      padding: 14px 12px;
+      border-radius: 16px;
+    }
+
+    .panel-header {
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 0.94rem;
+    }
+
+    /* 2-column hint grid on phones */
+    .hints-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .hint-card {
+      min-height: 74px;
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .hint-front-label {
+      font-size: 0.84rem;
+    }
+
+    .hint-back-value {
+      font-size: 0.86rem;
+    }
+
+    .mobile-sub-actions {
+      display: grid;
+    }
+
+    /* Fixed Bottom Thumb Dock */
+    .mobile-dock {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 10px;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + var(--safe-bottom));
+      box-shadow: 0 -6px 24px rgba(30, 36, 51, 0.10);
+    }
+
+    .mobile-dock .btn {
+      min-height: 48px;
+      font-size: 0.92rem;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    /* Transform Answer Panel into a Slide-Up Bottom Sheet on Mobile */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 23, 38, 0.52);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+      display: block;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .answer-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      border-radius: 22px 22px 0 0;
+      border: none;
+      box-shadow: 0 -10px 36px rgba(18, 23, 38, 0.24);
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px calc(14px + var(--safe-bottom));
+      transform: translateY(105%);
+      transition: transform 0.28s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none;
+    }
+
+    .answer-panel.open {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .sheet-handle-bar {
+      display: flex;
+      justify-content: center;
+      padding: 2px 0 8px;
+      flex-shrink: 0;
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #d3dae8;
+    }
+
+    .sheet-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: #f3f5fa;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 32px;
+    }
+
+    /* Live Revealed-Hints Summary inside Mobile Answer Sheet */
+    .sheet-hints-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .sheet-hints-strip::-webkit-scrollbar { display: none; }
+
+    .mini-hint-chip {
+      flex: 0 0 auto;
+      background: #f5f7fc;
+      border: 1px solid #dde3f2;
+      border-radius: 9px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .mini-hint-chip span {
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .mini-hint-chip strong {
+      color: var(--text);
+      font-weight: 800;
+    }
+    .mini-hint-chip.is-new {
+      border-color: var(--princess);
+      background: var(--princess-light);
+    }
+
+    .idol-list {
+      flex: 1;
+      max-height: none;
+      min-height: 180px;
+      padding-bottom: 6px;
+    }
+
+    .idol-btn {
+      min-height: 50px;
+      padding: 9px 10px;
+    }
+
+    .modal {
+      padding: 18px 16px;
+      border-radius: 20px;
+    }
+
+    .profile-table {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+  }
+
+  @media (max-width: 370px) {
+    .idol-list {
+      grid-template-columns: 1fr;
+    }
+    .profile-table {
+      grid-template-columns: 1fr;
+    }
+    .stats-pill {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="theater-ribbon"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="brand-emblem">765</div>
+      <div>
+        <h1>ミリシタ アイドルあてゲーム</h1>
+        <p>765プロライブ劇場 全52名プロフィールクイズ</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="mode-switch" role="tablist" aria-label="ゲームモード">
+        <button class="mode-btn active" id="modeFreeBtn" data-mode="free">フリーモード</button>
+        <button class="mode-btn" id="modeChallengeBtn" data-mode="challenge">5問チャレンジ</button>
+      </div>
+      <div class="stats-pill" title="ブラウザに保存されます">
+        <span>図鑑 <strong id="solvedCount">0</strong>/52</span>
+        <span>|</span>
+        <span>最高 <strong id="bestRankLabel">-</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="status-bar">
+    <div class="status-left">
+      <div class="challenge-progress" id="challengeProgress">Q 1 / 5 ・ 合計 0pt</div>
+
+      <div class="hint-meter">
+        <div class="hint-meter-top">
+          <span>ヒント開示</span>
+          <span><strong id="openedCount">1</strong> / 13</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill" style="width: 7.7%"></div>
+        </div>
+      </div>
+
+      <div class="rank-preview" id="rankPreviewBox">
+        <div class="rank-preview-label">今正解で<br><span id="rankTitleText">神プロデューサー</span></div>
+        <div class="rank-badge rank-SS" id="rankBadge">SS</div>
+      </div>
+    </div>
+
+    <div class="status-actions">
+      <button class="btn btn-primary" id="nextHintBtn">＋ 次のヒントを開く</button>
+      <button class="btn btn-secondary" id="openAllBtn">すべて開示</button>
+      <button class="btn btn-danger-ghost" id="giveUpBtn">ギブアップ</button>
+    </div>
+  </section>
+
+  <main class="main-grid">
+    <!-- Left: Hint Cards -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>ヒントカード</span>
+          <span class="panel-sub">タップで好きな項目を開示</span>
+        </div>
+        <span class="panel-sub" id="missCounter">ミス: 0回</span>
+      </div>
+
+      <div class="hints-grid" id="hintsGrid"></div>
+
+      <!-- Mobile secondary actions placed safely away from bottom thumb dock -->
+      <div class="mobile-sub-actions">
+        <button class="btn btn-secondary" id="mobileOpenAllBtn">すべて開示する</button>
+        <button class="btn btn-danger-ghost" id="mobileGiveUpBtn">ギブアップ</button>
+      </div>
+
+      <div class="rank-legend">
+        <span>ランク基準：</span>
+        <span class="legend-item"><span class="legend-dot rank-SS">SS</span>1〜2個</span>
+        <span class="legend-item"><span class="legend-dot rank-S">S</span>3〜4個</span>
+        <span class="legend-item"><span class="legend-dot rank-A">A</span>5〜6個</span>
+        <span class="legend-item"><span class="legend-dot rank-B">B</span>7〜9個</span>
+        <span class="legend-item"><span class="legend-dot rank-C">C</span>10〜12個</span>
+        <span class="legend-item"><span class="legend-dot rank-D">D</span>全13個</span>
+      </div>
+    </section>
+
+    <!-- Backdrop for Mobile Slide-Up Sheet -->
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+    <!-- Right (PC) / Slide-up Sheet (Mobile): Idol Selector -->
+    <section class="panel answer-panel" id="answerPanel">
+      <div class="sheet-handle-bar" id="sheetHandleBar">
+        <div class="sheet-handle"></div>
+      </div>
+
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>アイドルを選択して解答</span>
+          <span class="panel-sub" id="candidateCount">52名表示中</span>
+        </div>
+        <button class="sheet-close-btn" id="closeSheetBtn" type="button">✕ 閉じる</button>
+      </div>
+
+      <!-- Mobile-only scrollable summary of revealed hints -->
+      <div class="sheet-hints-strip" id="sheetHintsStrip" aria-label="開示済みヒント一覧"></div>
+
+      <div class="feedback-toast wrong" id="feedbackToast"></div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="名前・よみがな検索（例：はるか / 春日）" autocomplete="off" inputmode="search">
+        <button class="clear-search" id="clearSearchBtn" type="button" aria-label="検索をクリア">×</button>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-type="ALL" type="button">全員</button>
+        <button class="filter-tab" data-type="Princess" type="button">Princess</button>
+        <button class="filter-tab" data-type="Fairy" type="button">Fairy</button>
+        <button class="filter-tab" data-type="Angel" type="button">Angel</button>
+      </div>
+
+      <div class="idol-list" id="idolList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    ※『アイドルマスター ミリオンライブ！ シアターデイズ』非公式ファンメイドクイズ
+  </footer>
+</div>
+
+<!-- Fixed Mobile Bottom Thumb Dock -->
+<div class="mobile-dock" id="mobileDock">
+  <button class="btn btn-primary" id="mobileNextHintBtn" type="button">＋ 次のヒント</button>
+  <button class="btn btn-answer" id="openSheetBtn" type="button">解答を選ぶ（残52）</button>
+</div>
+
+<!-- Result Modal -->
+<div class="modal-backdrop" id="resultModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div id="resultModalBody"></div>
+  </div>
+</div>
+
+<script>
+const IDOLS = [
+  {
+    "name": "天海春香",
+    "kana": "あまみはるか",
+    "type": "Princess",
+    "age": "17歳",
+    "birthday": "04/03",
+    "zodiac": "牡羊座",
+    "blood": "O型",
+    "height": "158cm",
+    "weight": "46kg",
+    "bwh": "B83 / W56 / H82",
+    "hand": "右",
+    "origin": "神奈川県",
+    "hobby": "カラオケ、長電話",
+    "skill": "お菓子作り",
+    "like": "歌うこと",
+    "cv": "中村繪里子"
+  },
+  {
+    "name": "エミリー",
+    "kana": "えみりーすちゅあーと",
+    "type": "Princess",
+    "age": "13歳",
+    "birthday": "01/08",
+    "zodiac": "山羊座",
+    "blood": "A型",
+    "height": "156cm",
+    "weight": "41kg",
+    "bwh": "B74 / W54 / H76",
+    "hand": "右",
+    "origin": "イギリス",
+    "hobby": "かるた遊び",
+    "skill": "日本舞踊",
+    "like": "抹茶",
+    "cv": "郁原ゆう"
+  },
+  {
+    "name": "春日未来",
+    "kana": "かすがみらい",
+    "type": "Princess",
+    "age": "14歳",
+    "birthday": "06/28",
+    "zodiac": "蟹座",
+    "blood": "O型",
+    "height": "156cm",
+    "weight": "42kg",
+    "bwh": "B78 / W54 / H77",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "可愛い髪留めを集めること",
+    "skill": "歌うこと",
+    "like": "ライブ",
+    "cv": "山崎はるか"
+  },
+  {
+    "name": "我那覇響",
+    "kana": "がなはひびき",
+    "type": "Princess",
+    "age": "16歳",
+    "birthday": "10/10",
+    "zodiac": "天秤座",
+    "blood": "A型",
+    "height": "152cm",
+    "weight": "41kg",
+    "bwh": "B83 / W56 / H80",
+    "hand": "右",
+    "origin": "沖縄県",
+    "hobby": "編み物、卓球",
+    "skill": "家事全般",
+    "like": "散歩、動物",
+    "cv": "沼倉愛美"
+  },
+  {
+    "name": "菊地真",
+    "kana": "きくちまこと",
+    "type": "Princess",
+    "age": "17歳",
+    "birthday": "08/29",
+    "zodiac": "乙女座",
+    "blood": "O型",
+    "height": "159cm",
+    "weight": "44kg",
+    "bwh": "B75 / W57 / H78",
+    "hand": "右",
+    "origin": "静岡県",
+    "hobby": "スポーツ全般",
+    "skill": "空手、ダンス",
+    "like": "ぬいぐるみ",
+    "cv": "平田宏美"
+  },
+  {
+    "name": "高坂海美",
+    "kana": "こうさかうみ",
+    "type": "Princess",
+    "age": "16歳",
+    "birthday": "08/10",
+    "zodiac": "獅子座",
+    "blood": "O型",
+    "height": "155cm",
+    "weight": "45kg",
+    "bwh": "B82 / W57 / H84",
+    "hand": "右",
+    "origin": "千葉県",
+    "hobby": "ボルダリング",
+    "skill": "バレエ",
+    "like": "女子力！",
+    "cv": "上田麗奈"
+  },
+  {
+    "name": "佐竹美奈子",
+    "kana": "さたけみなこ",
+    "type": "Princess",
+    "age": "18歳",
+    "birthday": "03/22",
+    "zodiac": "牡羊座",
+    "blood": "O型",
+    "height": "158cm",
+    "weight": "45kg",
+    "bwh": "B86 / W54 / H82",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "格闘ゲーム",
+    "skill": "料理",
+    "like": "友達との長電話",
+    "cv": "大関英里"
+  },
+  {
+    "name": "高山紗代子",
+    "kana": "たかやまさよこ",
+    "type": "Princess",
+    "age": "17歳",
+    "birthday": "12/29",
+    "zodiac": "山羊座",
+    "blood": "A型",
+    "height": "156cm",
+    "weight": "42kg",
+    "bwh": "B82 / W55 / H80",
+    "hand": "右",
+    "origin": "茨城県",
+    "hobby": "ハリネズミの飼育、日記",
+    "skill": "一晩寝ると元気になれる",
+    "like": "友達、アイドル仲間、たい焼き",
+    "cv": "駒形友梨"
+  },
+  {
+    "name": "田中琴葉",
+    "kana": "たなかことは",
+    "type": "Princess",
+    "age": "18歳",
+    "birthday": "10/05",
+    "zodiac": "天秤座",
+    "blood": "A型",
+    "height": "157cm",
+    "weight": "44kg",
+    "bwh": "B79 / W55 / H78",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "お風呂",
+    "skill": "フェンシング",
+    "like": "アイス",
+    "cv": "種田梨沙"
+  },
+  {
+    "name": "徳川まつり",
+    "kana": "とくがわまつり",
+    "type": "Princess",
+    "age": "19歳",
+    "birthday": "02/04",
+    "zodiac": "水瓶座",
+    "blood": "AB型",
+    "height": "163cm",
+    "weight": "44kg",
+    "bwh": "B85 / W59 / H85",
+    "hand": "右",
+    "origin": "愛知県",
+    "hobby": "漫画あつめ",
+    "skill": "演技",
+    "like": "焼きマシュマロ、ウミウシ",
+    "cv": "諏訪彩花"
+  },
+  {
+    "name": "中谷育",
+    "kana": "なかたにいく",
+    "type": "Princess",
+    "age": "10歳",
+    "birthday": "12/16",
+    "zodiac": "射手座",
+    "blood": "B型",
+    "height": "142cm",
+    "weight": "37kg",
+    "bwh": "B72 / W52 / H73",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "アニメ鑑賞",
+    "skill": "早起き",
+    "like": "おかあさん",
+    "cv": "原嶋あかり"
+  },
+  {
+    "name": "七尾百合子",
+    "kana": "ななおゆりこ",
+    "type": "Princess",
+    "age": "15歳",
+    "birthday": "03/18",
+    "zodiac": "魚座",
+    "blood": "B型",
+    "height": "154cm",
+    "weight": "41kg",
+    "bwh": "B78 / W56 / H80",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "読書",
+    "skill": "ペン回し",
+    "like": "おはぎ",
+    "cv": "伊藤美来"
+  },
+  {
+    "name": "萩原雪歩",
+    "kana": "はぎわらゆきほ",
+    "type": "Princess",
+    "age": "17歳",
+    "birthday": "12/24",
+    "zodiac": "山羊座",
+    "blood": "A型",
+    "height": "155cm",
+    "weight": "42kg",
+    "bwh": "B81 / W56 / H81",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "MY詩集を書くこと",
+    "skill": "日本茶をいれること",
+    "like": "ブログ",
+    "cv": "浅倉杏美"
+  },
+  {
+    "name": "福田のり子",
+    "kana": "ふくだのりこ",
+    "type": "Princess",
+    "age": "18歳",
+    "birthday": "03/30",
+    "zodiac": "牡羊座",
+    "blood": "A型",
+    "height": "164cm",
+    "weight": "48kg",
+    "bwh": "B87 / W58 / H87",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "格闘技観戦",
+    "skill": "バイクの運転",
+    "like": "焼肉",
+    "cv": "浜崎奈々"
+  },
+  {
+    "name": "松田亜利沙",
+    "kana": "まつだありさ",
+    "type": "Princess",
+    "age": "16歳",
+    "birthday": "06/07",
+    "zodiac": "双子座",
+    "blood": "AB型",
+    "height": "154cm",
+    "weight": "40kg",
+    "bwh": "B81 / W54 / H80",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "アイドルのデータ集め、カメラ",
+    "skill": "アイドルの変装を見破れる",
+    "like": "ファミレスのデザート",
+    "cv": "村川梨衣"
+  },
+  {
+    "name": "矢吹可奈",
+    "kana": "やぶきかな",
+    "type": "Princess",
+    "age": "14歳",
+    "birthday": "08/18",
+    "zodiac": "獅子座",
+    "blood": "A型",
+    "height": "155cm",
+    "weight": "43kg",
+    "bwh": "B77 / W54 / H76",
+    "hand": "右",
+    "origin": "神奈川県",
+    "hobby": "なんでも歌にすること",
+    "skill": "合唱",
+    "like": "屋上で歌うこと",
+    "cv": "木戸衣吹"
+  },
+  {
+    "name": "横山奈緒",
+    "kana": "よこやまなお",
+    "type": "Princess",
+    "age": "17歳",
+    "birthday": "02/12",
+    "zodiac": "水瓶座",
+    "blood": "O型",
+    "height": "159cm",
+    "weight": "46kg",
+    "bwh": "B84 / W57 / H83",
+    "hand": "右",
+    "origin": "大阪府",
+    "hobby": "銭湯＆温泉巡り",
+    "skill": "スタミナがある",
+    "like": "友達とおしゃべり",
+    "cv": "渡部優衣"
+  },
+  {
+    "name": "秋月律子",
+    "kana": "あきづきりつこ",
+    "type": "Fairy",
+    "age": "19歳",
+    "birthday": "06/23",
+    "zodiac": "蟹座",
+    "blood": "A型",
+    "height": "156cm",
+    "weight": "43kg",
+    "bwh": "B85 / W57 / H85",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "資格取得、ボランティア",
+    "skill": "分析・実践",
+    "like": "ゲーム、小説",
+    "cv": "若林直美"
+  },
+  {
+    "name": "如月千早",
+    "kana": "きさらぎちはや",
+    "type": "Fairy",
+    "age": "16歳",
+    "birthday": "02/25",
+    "zodiac": "魚座",
+    "blood": "A型",
+    "height": "162cm",
+    "weight": "41kg",
+    "bwh": "B72 / W55 / H78",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "音楽鑑賞、写真",
+    "skill": "歌",
+    "like": "トレーニング",
+    "cv": "今井麻美"
+  },
+  {
+    "name": "北沢志保",
+    "kana": "きたざわしほ",
+    "type": "Fairy",
+    "age": "14歳",
+    "birthday": "01/18",
+    "zodiac": "山羊座",
+    "blood": "A型",
+    "height": "161cm",
+    "weight": "46kg",
+    "bwh": "B83 / W56 / H84",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "お気に入りの絵本を探すこと",
+    "skill": "記憶力、集中力が高い",
+    "like": "ぬいぐるみ",
+    "cv": "雨宮天"
+  },
+  {
+    "name": "四条貴音",
+    "kana": "しじょうたかね",
+    "type": "Fairy",
+    "age": "18歳",
+    "birthday": "01/21",
+    "zodiac": "水瓶座",
+    "blood": "B型",
+    "height": "169cm",
+    "weight": "49kg",
+    "bwh": "B90 / W62 / H92",
+    "hand": "右",
+    "origin": "京都府？",
+    "hobby": "天体観測、歴史",
+    "skill": "直感",
+    "like": "ラーメン",
+    "cv": "原由実"
+  },
+  {
+    "name": "ジュリア",
+    "kana": "じゅりあ",
+    "type": "Fairy",
+    "age": "16歳",
+    "birthday": "09/26",
+    "zodiac": "天秤座",
+    "blood": "O型",
+    "height": "157cm",
+    "weight": "43kg",
+    "bwh": "B79 / W54 / H80",
+    "hand": "左",
+    "origin": "福岡県",
+    "hobby": "なし",
+    "skill": "ギター",
+    "like": "パンクロック",
+    "cv": "愛美"
+  },
+  {
+    "name": "白石紬",
+    "kana": "しらいしつむぎ",
+    "type": "Fairy",
+    "age": "17歳",
+    "birthday": "05/29",
+    "zodiac": "双子座",
+    "blood": "AB型",
+    "height": "160cm",
+    "weight": "45kg",
+    "bwh": "B82 / W56 / H83",
+    "hand": "右",
+    "origin": "石川県",
+    "hobby": "庭園、甘味処巡り",
+    "skill": "着物の着付け、三味線",
+    "like": "和スイーツ",
+    "cv": "南早紀"
+  },
+  {
+    "name": "周防桃子",
+    "kana": "すおうももこ",
+    "type": "Fairy",
+    "age": "11歳",
+    "birthday": "11/06",
+    "zodiac": "蠍座",
+    "blood": "B型",
+    "height": "140cm",
+    "weight": "35kg",
+    "bwh": "B73 / W53 / H74",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "かわいいシール集め",
+    "skill": "演技や台詞の暗記",
+    "like": "ホットケーキ",
+    "cv": "渡部恵子"
+  },
+  {
+    "name": "天空橋朋花",
+    "kana": "てんくうばしともか",
+    "type": "Fairy",
+    "age": "15歳",
+    "birthday": "11/11",
+    "zodiac": "蠍座",
+    "blood": "AB型",
+    "height": "156cm",
+    "weight": "41kg",
+    "bwh": "B80 / W56 / H79",
+    "hand": "左",
+    "origin": "東京都",
+    "hobby": "ファンに喜んでもらうこと",
+    "skill": "口げんか、礼儀作法",
+    "like": "かわいい扇子",
+    "cv": "小岩井ことり"
+  },
+  {
+    "name": "所恵美",
+    "kana": "ところめぐみ",
+    "type": "Fairy",
+    "age": "16歳",
+    "birthday": "04/15",
+    "zodiac": "牡羊座",
+    "blood": "O型",
+    "height": "159cm",
+    "weight": "47kg",
+    "bwh": "B88 / W56 / H85",
+    "hand": "右",
+    "origin": "埼玉県",
+    "hobby": "カラオケ",
+    "skill": "人の誕生日を覚えること",
+    "like": "友達、ドリンクバー",
+    "cv": "藤井ゆきよ"
+  },
+  {
+    "name": "永吉昴",
+    "kana": "ながよしすばる",
+    "type": "Fairy",
+    "age": "15歳",
+    "birthday": "09/20",
+    "zodiac": "乙女座",
+    "blood": "B型",
+    "height": "154cm",
+    "weight": "41kg",
+    "bwh": "B79 / W59 / H78",
+    "hand": "左",
+    "origin": "東京都",
+    "hobby": "野球",
+    "skill": "変化球、家事全般",
+    "like": "アイドル",
+    "cv": "斉藤佑圭"
+  },
+  {
+    "name": "二階堂千鶴",
+    "kana": "にかいどうちづる",
+    "type": "Fairy",
+    "age": "21歳",
+    "birthday": "10/21",
+    "zodiac": "天秤座",
+    "blood": "B型",
+    "height": "165cm",
+    "weight": "50kg",
+    "bwh": "B85 / W58 / H86",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "カフェでアパレル誌チェック",
+    "skill": "人の名前と顔を忘れない",
+    "like": "憧れの目で見られること",
+    "cv": "野村香菜子"
+  },
+  {
+    "name": "舞浜歩",
+    "kana": "まいはまあゆむ",
+    "type": "Fairy",
+    "age": "19歳",
+    "birthday": "07/23",
+    "zodiac": "獅子座",
+    "blood": "A型",
+    "height": "158cm",
+    "weight": "49.9kg",
+    "bwh": "B86 / W60 / H88",
+    "hand": "右",
+    "origin": "愛媛県",
+    "hobby": "ショッピング",
+    "skill": "ダンス",
+    "like": "わさび",
+    "cv": "戸田めぐみ"
+  },
+  {
+    "name": "真壁瑞希",
+    "kana": "まかべみずき",
+    "type": "Fairy",
+    "age": "17歳",
+    "birthday": "01/27",
+    "zodiac": "水瓶座",
+    "blood": "B型",
+    "height": "160cm",
+    "weight": "43kg",
+    "bwh": "B73 / W54 / H77",
+    "hand": "右",
+    "origin": "神奈川県",
+    "hobby": "手品",
+    "skill": "バトントワリング",
+    "like": "クロスワードパズル",
+    "cv": "阿部里果"
+  },
+  {
+    "name": "水瀬伊織",
+    "kana": "みなせいおり",
+    "type": "Fairy",
+    "age": "15歳",
+    "birthday": "05/05",
+    "zodiac": "牡牛座",
+    "blood": "AB型",
+    "height": "153cm",
+    "weight": "40kg",
+    "bwh": "B77 / W54 / H79",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "海外旅行、食べ歩き",
+    "skill": "ショッピング",
+    "like": "果汁100%オレンジジュース",
+    "cv": "釘宮理恵"
+  },
+  {
+    "name": "最上静香",
+    "kana": "もがみしずか",
+    "type": "Fairy",
+    "age": "14歳",
+    "birthday": "09/14",
+    "zodiac": "乙女座",
+    "blood": "A型",
+    "height": "162cm",
+    "weight": "44kg",
+    "bwh": "B76 / W53 / H77",
+    "hand": "右",
+    "origin": "埼玉県",
+    "hobby": "テニス",
+    "skill": "ピアノ",
+    "like": "うどん",
+    "cv": "田所あずさ"
+  },
+  {
+    "name": "百瀬莉緒",
+    "kana": "ももせりお",
+    "type": "Fairy",
+    "age": "23歳",
+    "birthday": "11/21",
+    "zodiac": "蠍座",
+    "blood": "A型",
+    "height": "168cm",
+    "weight": "46kg",
+    "bwh": "B84 / W57 / H84",
+    "hand": "右",
+    "origin": "広島県",
+    "hobby": "ヨガエクササイズ",
+    "skill": "メイク",
+    "like": "可愛くてセクシーな服",
+    "cv": "山口立花子"
+  },
+  {
+    "name": "ロコ",
+    "kana": "ろこはんだみちこ",
+    "type": "Fairy",
+    "age": "15歳",
+    "birthday": "03/01",
+    "zodiac": "魚座",
+    "blood": "AB型",
+    "height": "154cm",
+    "weight": "42kg",
+    "bwh": "B78 / W57 / H77",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "物を作ること",
+    "skill": "目を閉じたまま歩ける",
+    "like": "ハト",
+    "cv": "中村温姫"
+  },
+  {
+    "name": "伊吹翼",
+    "kana": "いぶきつばさ",
+    "type": "Angel",
+    "age": "14歳",
+    "birthday": "07/30",
+    "zodiac": "獅子座",
+    "blood": "B型",
+    "height": "158cm",
+    "weight": "43kg",
+    "bwh": "B85 / W52 / H82",
+    "hand": "左",
+    "origin": "東京都",
+    "hobby": "遊びの計画をたてること",
+    "skill": "じゃんけん",
+    "like": "ビーフステーキ",
+    "cv": "Machico"
+  },
+  {
+    "name": "大神環",
+    "kana": "おおがみたまき",
+    "type": "Angel",
+    "age": "12歳",
+    "birthday": "04/29",
+    "zodiac": "牡牛座",
+    "blood": "B型",
+    "height": "147cm",
+    "weight": "39kg",
+    "bwh": "B76 / W51 / H77",
+    "hand": "右",
+    "origin": "香川県",
+    "hobby": "探検",
+    "skill": "石切り",
+    "like": "アスレチックランド",
+    "cv": "稲川英里"
+  },
+  {
+    "name": "北上麗花",
+    "kana": "きたかみれいか",
+    "type": "Angel",
+    "age": "20歳",
+    "birthday": "05/17",
+    "zodiac": "牡牛座",
+    "blood": "A型",
+    "height": "164cm",
+    "weight": "47kg",
+    "bwh": "B84 / W58 / H84",
+    "hand": "右",
+    "origin": "長野県",
+    "hobby": "登山",
+    "skill": "肺活量が大きい",
+    "like": "ドライブ",
+    "cv": "平山笑美"
+  },
+  {
+    "name": "木下ひなた",
+    "kana": "きのしたひなた",
+    "type": "Angel",
+    "age": "14歳",
+    "birthday": "07/04",
+    "zodiac": "蟹座",
+    "blood": "O型",
+    "height": "146cm",
+    "weight": "39.5kg",
+    "bwh": "B74 / W55 / H78",
+    "hand": "右",
+    "origin": "北海道",
+    "hobby": "ガーデニング",
+    "skill": "天気を当てること",
+    "like": "おばあちゃん",
+    "cv": "田村奈央"
+  },
+  {
+    "name": "桜守歌織",
+    "kana": "さくらもりかおり",
+    "type": "Angel",
+    "age": "23歳",
+    "birthday": "03/27",
+    "zodiac": "牡羊座",
+    "blood": "O型",
+    "height": "165cm",
+    "weight": "47kg",
+    "bwh": "B88 / W58 / H85",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "乗馬",
+    "skill": "合唱、ゴルフ",
+    "like": "子ども、洋菓子",
+    "cv": "香里有佐"
+  },
+  {
+    "name": "篠宮可憐",
+    "kana": "しのみやかれん",
+    "type": "Angel",
+    "age": "16歳",
+    "birthday": "08/27",
+    "zodiac": "乙女座",
+    "blood": "AB型",
+    "height": "159cm",
+    "weight": "48kg",
+    "bwh": "B90 / W59 / H90",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "アロマテラピー",
+    "skill": "ポーカーフェイス",
+    "like": "お風呂",
+    "cv": "近藤唯"
+  },
+  {
+    "name": "島原エレナ",
+    "kana": "しまばらえれな",
+    "type": "Angel",
+    "age": "17歳",
+    "birthday": "10/26",
+    "zodiac": "蠍座",
+    "blood": "B型",
+    "height": "160cm",
+    "weight": "47kg",
+    "bwh": "B85 / W58 / H86",
+    "hand": "右",
+    "origin": "ブラジル",
+    "hobby": "パーティー",
+    "skill": "サンバを踊ること",
+    "like": "みんなで騒ぐこと",
+    "cv": "角元明日香"
+  },
+  {
+    "name": "高槻やよい",
+    "kana": "たかつきやよい",
+    "type": "Angel",
+    "age": "14歳",
+    "birthday": "03/25",
+    "zodiac": "牡羊座",
+    "blood": "O型",
+    "height": "145cm",
+    "weight": "37kg",
+    "bwh": "B74 / W54 / H78",
+    "hand": "右",
+    "origin": "埼玉県",
+    "hobby": "オセロ、野球",
+    "skill": "節約、家庭菜園",
+    "like": "家族",
+    "cv": "仁後真耶子"
+  },
+  {
+    "name": "豊川風花",
+    "kana": "とよかわふうか",
+    "type": "Angel",
+    "age": "22歳",
+    "birthday": "09/02",
+    "zodiac": "乙女座",
+    "blood": "O型",
+    "height": "162cm",
+    "weight": "51kg",
+    "bwh": "B93 / W63 / H91",
+    "hand": "右",
+    "origin": "千葉県",
+    "hobby": "献血",
+    "skill": "息を止めること、注射",
+    "like": "猫",
+    "cv": "末柄里恵"
+  },
+  {
+    "name": "野々原茜",
+    "kana": "ののはらあかね",
+    "type": "Angel",
+    "age": "16歳",
+    "birthday": "12/03",
+    "zodiac": "射手座",
+    "blood": "AB型",
+    "height": "150cm",
+    "weight": "42kg",
+    "bwh": "B80 / W58 / H79",
+    "hand": "左",
+    "origin": "埼玉県",
+    "hobby": "スキップ",
+    "skill": "インラインスケート",
+    "like": "プリン",
+    "cv": "小笠原早紀"
+  },
+  {
+    "name": "箱崎星梨花",
+    "kana": "はこざきせりか",
+    "type": "Angel",
+    "age": "13歳",
+    "birthday": "02/20",
+    "zodiac": "魚座",
+    "blood": "O型",
+    "height": "146cm",
+    "weight": "37kg",
+    "bwh": "B74 / W54 / H76",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "バイオリン",
+    "skill": "アジリティのハンドラー",
+    "like": "紅茶、クッキー",
+    "cv": "麻倉もも"
+  },
+  {
+    "name": "馬場このみ",
+    "kana": "ばばこのみ",
+    "type": "Angel",
+    "age": "24歳",
+    "birthday": "06/12",
+    "zodiac": "双子座",
+    "blood": "A型",
+    "height": "143cm",
+    "weight": "37kg",
+    "bwh": "B75 / W55 / H79",
+    "hand": "右",
+    "origin": "山口県",
+    "hobby": "北米ドラマ鑑賞",
+    "skill": "麻雀",
+    "like": "日本酒",
+    "cv": "髙橋ミナミ"
+  },
+  {
+    "name": "双海亜美",
+    "kana": "ふたみあみ",
+    "type": "Angel",
+    "age": "13歳",
+    "birthday": "05/22",
+    "zodiac": "双子座",
+    "blood": "B型",
+    "height": "158cm",
+    "weight": "42kg",
+    "bwh": "B78 / W55 / H77",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "メール、エコ",
+    "skill": "モノマネ",
+    "like": "遊ぶこと",
+    "cv": "下田麻美"
+  },
+  {
+    "name": "双海真美",
+    "kana": "ふたみまみ",
+    "type": "Angel",
+    "age": "13歳",
+    "birthday": "05/22",
+    "zodiac": "双子座",
+    "blood": "B型",
+    "height": "158cm",
+    "weight": "42kg",
+    "bwh": "B78 / W55 / H77",
+    "hand": "左",
+    "origin": "東京都",
+    "hobby": "メール、ぼんさい",
+    "skill": "モノマネ",
+    "like": "遊ぶこと",
+    "cv": "下田麻美"
+  },
+  {
+    "name": "星井美希",
+    "kana": "ほしいみき",
+    "type": "Angel",
+    "age": "15歳",
+    "birthday": "11/23",
+    "zodiac": "射手座",
+    "blood": "B型",
+    "height": "161cm",
+    "weight": "45kg",
+    "bwh": "B86 / W55 / H83",
+    "hand": "右",
+    "origin": "神奈川県",
+    "hobby": "友達とおしゃべり、ネイルアート",
+    "skill": "寝ること",
+    "like": "おにぎり、いちごババロア",
+    "cv": "長谷川明子"
+  },
+  {
+    "name": "三浦あずさ",
+    "kana": "みうらあずさ",
+    "type": "Angel",
+    "age": "21歳",
+    "birthday": "07/19",
+    "zodiac": "蟹座",
+    "blood": "O型",
+    "height": "168cm",
+    "weight": "48kg",
+    "bwh": "B91 / W59 / H86",
+    "hand": "右",
+    "origin": "千葉県",
+    "hobby": "犬の散歩",
+    "skill": "占い",
+    "like": "カフェ巡り",
+    "cv": "たかはし智秋"
+  },
+  {
+    "name": "宮尾美也",
+    "kana": "みやおみや",
+    "type": "Angel",
+    "age": "17歳",
+    "birthday": "04/24",
+    "zodiac": "牡牛座",
+    "blood": "O型",
+    "height": "156cm",
+    "weight": "46kg",
+    "bwh": "B84 / W58 / H83",
+    "hand": "右",
+    "origin": "東京都",
+    "hobby": "囲碁、将棋",
+    "skill": "視力が高い",
+    "like": "サンドイッチ",
+    "cv": "桐谷蝶々"
+  },
+  {
+    "name": "望月杏奈",
+    "kana": "もちづきあんな",
+    "type": "Angel",
+    "age": "14歳",
+    "birthday": "05/31",
+    "zodiac": "双子座",
+    "blood": "AB型",
+    "height": "152cm",
+    "weight": "41kg",
+    "bwh": "B78 / W53 / H79",
+    "hand": "右",
+    "origin": "神奈川県",
+    "hobby": "オンラインゲーム",
+    "skill": "タイピング",
+    "like": "かわいいもの",
+    "cv": "夏川椎菜"
+  }
+];
+
+const HINT_DEFS = [
+  { key: "type",     label: "タイプ",       format: (i) => i.type },
+  { key: "blood",    label: "血液型",       format: (i) => i.blood },
+  { key: "hand",     label: "利き手",       format: (i) => i.hand + "利き" },
+  { key: "zodiac",   label: "星座",         format: (i) => i.zodiac },
+  { key: "age",      label: "年齢",         format: (i) => i.age },
+  { key: "hw",       label: "身長・体重",   format: (i) => `${i.height} / ${i.weight}` },
+  { key: "bwh",      label: "スリーサイズ", format: (i) => i.bwh },
+  { key: "origin",   label: "出身地",       format: (i) => i.origin },
+  { key: "birthday", label: "誕生日",       format: (i) => i.birthday },
+  { key: "hobby",    label: "趣味",         format: (i) => i.hobby },
+  { key: "skill",    label: "特技",         format: (i) => i.skill },
+  { key: "like",     label: "好きなもの",   format: (i) => i.like },
+  { key: "cv",       label: "CV",           format: (i) => i.cv }
+];
+
+const RANK_ORDER = ["SS", "S", "A", "B", "C", "D", "E"];
+
+function evaluateRank(openedCount, gaveUp = false) {
+  if (gaveUp) return { grade: "E", title: "次回リベンジ！", score: 0 };
+  if (openedCount <= 2)  return { grade: "SS", title: "神プロデューサー", score: 100 };
+  if (openedCount <= 4)  return { grade: "S",  title: "敏腕プロデューサー", score: 85 };
+  if (openedCount <= 6)  return { grade: "A",  title: "ベテランP", score: 70 };
+  if (openedCount <= 9)  return { grade: "B",  title: "中堅P", score: 55 };
+  if (openedCount <= 12) return { grade: "C",  title: "駆け出しP", score: 40 };
+  return { grade: "D", title: "見習いP", score: 20 };
+}
+
+function evaluateChallengeTotal(totalScore) {
+  if (totalScore >= 460) return { grade: "SS", title: "トッププロデューサー！" };
+  if (totalScore >= 390) return { grade: "S",  title: "超敏腕プロデューサー！" };
+  if (totalScore >= 310) return { grade: "A",  title: "頼れるベテランP！" };
+  if (totalScore >= 230) return { grade: "B",  title: "一人前のシアターP！" };
+  if (totalScore >= 140) return { grade: "C",  title: "成長中の駆け出しP！" };
+  return { grade: "D", title: "これからもっと知っていこう！" };
+}
+
+// Persistent stats
+const STORAGE_KEY = "mltd_idol_quiz_stats_v1";
+let savedStats = { solved: [], bestRank: null };
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed.solved)) savedStats.solved = parsed.solved;
+    if (parsed.bestRank) savedStats.bestRank = parsed.bestRank;
+  }
+} catch (_) {}
+
+function persistStats() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStats));
+  } catch (_) {}
+  updateStatsUI();
+}
+
+function updateStatsUI() {
+  document.getElementById("solvedCount").textContent = savedStats.solved.length;
+  document.getElementById("bestRankLabel").textContent = savedStats.bestRank || "-";
+}
+
+// Game State
+let state = {
+  mode: "free",
+  currentIdol: null,
+  revealedKeys: new Set(),
+  lastOpenedKey: null,
+  eliminatedNames: new Set(),
+  missCount: 0,
+  roundFinished: false,
+  filterType: "ALL",
+  searchQuery: "",
+  freeDeck: [],
+  challengeDeck: [],
+  challengeIndex: 0,
+  challengeHistory: [],
+  sheetOpen: false
+};
+
+// DOM Refs
+const hintsGrid = document.getElementById("hintsGrid");
+const idolList = document.getElementById("idolList");
+const searchInput = document.getElementById("searchInput");
+const clearSearchBtn = document.getElementById("clearSearchBtn");
+const filterTabs = document.getElementById("filterTabs");
+const openedCountEl = document.getElementById("openedCount");
+const meterFillEl = document.getElementById("meterFill");
+const rankBadgeEl = document.getElementById("rankBadge");
+const rankTitleEl = document.getElementById("rankTitleText");
+const missCounterEl = document.getElementById("missCounter");
+const candidateCountEl = document.getElementById("candidateCount");
+const feedbackToast = document.getElementById("feedbackToast");
+const nextHintBtn = document.getElementById("nextHintBtn");
+const openAllBtn = document.getElementById("openAllBtn");
+const giveUpBtn = document.getElementById("giveUpBtn");
+const mobileNextHintBtn = document.getElementById("mobileNextHintBtn");
+const mobileOpenAllBtn = document.getElementById("mobileOpenAllBtn");
+const mobileGiveUpBtn = document.getElementById("mobileGiveUpBtn");
+const openSheetBtn = document.getElementById("openSheetBtn");
+const closeSheetBtn = document.getElementById("closeSheetBtn");
+const answerPanel = document.getElementById("answerPanel");
+const sheetBackdrop = document.getElementById("sheetBackdrop");
+const sheetHintsStrip = document.getElementById("sheetHintsStrip");
+const challengeProgressEl = document.getElementById("challengeProgress");
+const resultModal = document.getElementById("resultModal");
+const resultModalBody = document.getElementById("resultModalBody");
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function toHiragana(str) {
+  return str.replace(/[ァ-ン]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0x60)).toLowerCase().trim();
+}
+
+function isMobileView() {
+  return window.innerWidth <= 900;
+}
+
+function openAnswerSheet() {
+  if (!isMobileView() || state.roundFinished) return;
+  state.sheetOpen = true;
+  answerPanel.classList.add("open");
+  sheetBackdrop.classList.add("open");
+  document.body.classList.add("sheet-open");
+}
+
+function closeAnswerSheet() {
+  state.sheetOpen = false;
+  answerPanel.classList.remove("open");
+  sheetBackdrop.classList.remove("open");
+  document.body.classList.remove("sheet-open");
+  if (document.activeElement === searchInput) {
+    searchInput.blur();
+  }
+}
+
+function pickNextFreeIdol() {
+  if (state.freeDeck.length === 0) {
+    const unsolved = shuffle(IDOLS.filter(i => !savedStats.solved.includes(i.name)));
+    const solved = shuffle(IDOLS.filter(i => savedStats.solved.includes(i.name)));
+    state.freeDeck = [...unsolved, ...solved];
+    if (state.currentIdol && state.freeDeck[0].name === state.currentIdol.name && state.freeDeck.length > 1) {
+      const first = state.freeDeck.shift();
+      state.freeDeck.push(first);
+    }
+  }
+  return state.freeDeck.shift();
+}
+
+function startMode(mode) {
+  state.mode = mode;
+  document.getElementById("modeFreeBtn").classList.toggle("active", mode === "free");
+  document.getElementById("modeChallengeBtn").classList.toggle("active", mode === "challenge");
+  closeAnswerSheet();
+  closeModal();
+
+  if (mode === "challenge") {
+    state.challengeDeck = shuffle(IDOLS).slice(0, 5);
+    state.challengeIndex = 0;
+    state.challengeHistory = [];
+    startRound(state.challengeDeck[0]);
+  } else {
+    startRound(pickNextFreeIdol());
+  }
+}
+
+function startRound(idol) {
+  state.currentIdol = idol;
+  state.revealedKeys = new Set([HINT_DEFS[0].key]);
+  state.lastOpenedKey = HINT_DEFS[0].key;
+  state.eliminatedNames = new Set();
+  state.missCount = 0;
+  state.roundFinished = false;
+  state.filterType = "ALL";
+  state.searchQuery = "";
+
+  searchInput.value = "";
+  clearSearchBtn.classList.remove("show");
+  hideToast();
+  closeAnswerSheet();
+  updateFilterTabsUI();
+  renderHints();
+  renderStatus();
+  renderIdolList();
+
+  if (isMobileView()) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function revealHint(key) {
+  if (state.roundFinished || state.revealedKeys.has(key)) return;
+  state.revealedKeys.add(key);
+  state.lastOpenedKey = key;
+  renderHints();
+  renderStatus();
+}
+
+function openNextRecommendedHint() {
+  if (state.roundFinished) return;
+  const nextDef = HINT_DEFS.find(d => !state.revealedKeys.has(d.key));
+  if (nextDef) {
+    revealHint(nextDef.key);
+    // On mobile, gently scroll newly opened card into view if off-screen
+    if (isMobileView() && !state.sheetOpen) {
+      const card = hintsGrid.querySelector(`[data-hint-key="${nextDef.key}"]`);
+      if (card) {
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight - 90 || rect.top < 80) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+  }
+}
+
+function openAllHints() {
+  if (state.roundFinished) return;
+  HINT_DEFS.forEach(d => state.revealedKeys.add(d.key));
+  state.lastOpenedKey = null;
+  renderHints();
+  renderStatus();
+}
+
+function renderStatus() {
+  const opened = state.revealedKeys.size;
+  const rank = evaluateRank(opened);
+  const remaining = IDOLS.length - state.eliminatedNames.size;
+
+  openedCountEl.textContent = opened;
+  meterFillEl.style.width = `${(opened / HINT_DEFS.length) * 100}%`;
+
+  rankBadgeEl.textContent = rank.grade;
+  rankBadgeEl.className = `rank-badge rank-${rank.grade}`;
+  rankTitleEl.textContent = rank.title;
+  missCounterEl.textContent = `ミス: ${state.missCount}回`;
+
+  const allOpen = opened >= HINT_DEFS.length;
+  nextHintBtn.disabled = allOpen || state.roundFinished;
+  openAllBtn.disabled = allOpen || state.roundFinished;
+  giveUpBtn.disabled = state.roundFinished;
+
+  mobileNextHintBtn.disabled = allOpen || state.roundFinished;
+  mobileNextHintBtn.textContent = allOpen ? "全ヒント開示済" : `＋ 次のヒント (${opened}/13)`;
+  mobileOpenAllBtn.disabled = allOpen || state.roundFinished;
+  mobileGiveUpBtn.disabled = state.roundFinished;
+  openSheetBtn.disabled = state.roundFinished;
+  openSheetBtn.textContent = `解答を選ぶ（残${remaining}）`;
+
+  if (state.mode === "challenge") {
+    const total = state.challengeHistory.reduce((s, h) => s + h.score, 0);
+    challengeProgressEl.textContent = `Q ${state.challengeIndex + 1}/5 ・ ${total}pt`;
+    challengeProgressEl.classList.add("show");
+  } else {
+    challengeProgressEl.classList.remove("show");
+  }
+}
+
+function renderHints() {
+  const idol = state.currentIdol;
+  hintsGrid.innerHTML = "";
+  sheetHintsStrip.innerHTML = "";
+
+  HINT_DEFS.forEach((def, idx) => {
+    const isRevealed = state.revealedKeys.has(def.key);
+    const val = def.format(idol);
+
+    const card = document.createElement("div");
+    card.dataset.hintKey = def.key;
+    card.className = "hint-card"
+      + (isRevealed ? " revealed" : "")
+      + (isRevealed && state.lastOpenedKey === def.key ? " just-opened" : "");
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", isRevealed ? "-1" : "0");
+    card.setAttribute("aria-label", isRevealed ? `${def.label}: ${val}` : `${def.label}のヒントを開く`);
+
+    if (isRevealed) {
+      const valHtml = def.key === "type"
+        ? `<span class="type-chip type-${val}">${val}</span>`
+        : escapeHtml(val);
+      card.innerHTML = `
+        <div class="hint-back-label">${def.label}</div>
+        <div class="hint-back-value">${valHtml}</div>
+      `;
+
+      // Also add to mobile Answer Sheet summary strip
+      const chip = document.createElement("div");
+      chip.className = "mini-hint-chip" + (state.lastOpenedKey === def.key ? " is-new" : "");
+      chip.innerHTML = `<span>${def.label}</span><strong>${escapeHtml(val)}</strong>`;
+      sheetHintsStrip.appendChild(chip);
+    } else {
+      card.innerHTML = `
+        <span class="hint-order">HINT ${idx + 1}</span>
+        <div class="hint-front-label">${def.label}</div>
+        <div class="hint-tap">タップで開示</div>
+      `;
+      card.addEventListener("click", () => revealHint(def.key));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          revealHint(def.key);
+        }
+      });
+    }
+
+    hintsGrid.appendChild(card);
+  });
+
+  // Scroll the mobile hint strip to show the newly added chip on the right
+  if (state.sheetOpen) {
+    sheetHintsStrip.scrollLeft = sheetHintsStrip.scrollWidth;
+  }
+}
+
+function renderIdolList() {
+  const q = toHiragana(state.searchQuery);
+  const filtered = IDOLS.filter(idol => {
+    if (state.filterType !== "ALL" && idol.type !== state.filterType) return false;
+    if (!q) return true;
+    return toHiragana(idol.name).includes(q) || toHiragana(idol.kana).includes(q);
+  });
+
+  candidateCountEl.textContent = `${filtered.length}名表示中`;
+  idolList.innerHTML = "";
+
+  if (filtered.length === 0) {
+    idolList.innerHTML = `<div class="empty-list">該当するアイドルが見つかりません</div>`;
+    return;
+  }
+
+  filtered.forEach(idol => {
+    const isElim = state.eliminatedNames.has(idol.name);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "idol-btn" + (isElim ? " eliminated" : "");
+    btn.disabled = isElim || state.roundFinished;
+    btn.innerHTML = `
+      <span class="attr-dot dot-${idol.type}"></span>
+      <div class="idol-btn-text">
+        <div class="idol-btn-name">${escapeHtml(idol.name)}</div>
+        <div class="idol-btn-kana">${escapeHtml(idol.kana)}</div>
+      </div>
+    `;
+    btn.addEventListener("click", () => handleGuess(idol));
+    idolList.appendChild(btn);
+  });
+}
+
+function showToast(msg) {
+  feedbackToast.textContent = msg;
+  feedbackToast.classList.remove("show");
+  void feedbackToast.offsetWidth;
+  feedbackToast.classList.add("show");
+}
+
+function hideToast() {
+  feedbackToast.classList.remove("show");
+}
+
+function handleGuess(guessedIdol) {
+  if (state.roundFinished) return;
+
+  if (guessedIdol.name === state.currentIdol.name) {
+    finishRound(false);
+  } else {
+    state.missCount++;
+    state.eliminatedNames.add(guessedIdol.name);
+
+    const nextDef = HINT_DEFS.find(d => !state.revealedKeys.has(d.key));
+    if (nextDef) {
+      state.revealedKeys.add(nextDef.key);
+      state.lastOpenedKey = nextDef.key;
+      const newVal = nextDef.format(state.currentIdol);
+      showToast(`惜しい！「${guessedIdol.name}」ではありません。ヒント【${nextDef.label}: ${newVal}】が開示されました。`);
+    } else {
+      showToast(`惜しい！「${guessedIdol.name}」ではありません。もう一度考えてみましょう！`);
+    }
+
+    renderHints();
+    renderStatus();
+    renderIdolList();
+  }
+}
+
+function finishRound(gaveUp) {
+  state.roundFinished = true;
+  hideToast();
+  closeAnswerSheet();
+
+  const openedCount = state.revealedKeys.size;
+  const rank = evaluateRank(openedCount, gaveUp);
+
+  if (!gaveUp) {
+    if (!savedStats.solved.includes(state.currentIdol.name)) {
+      savedStats.solved.push(state.currentIdol.name);
+    }
+    if (!savedStats.bestRank || RANK_ORDER.indexOf(rank.grade) < RANK_ORDER.indexOf(savedStats.bestRank)) {
+      savedStats.bestRank = rank.grade;
+    }
+    persistStats();
+
+    if (["SS", "S", "A"].includes(rank.grade)) {
+      launchConfetti();
+    }
+  }
+
+  if (state.mode === "challenge") {
+    state.challengeHistory.push({
+      idol: state.currentIdol,
+      openedCount,
+      missCount: state.missCount,
+      grade: rank.grade,
+      score: rank.score,
+      gaveUp
+    });
+  }
+
+  renderStatus();
+  renderIdolList();
+  openRoundResultModal(rank, openedCount, gaveUp);
+}
+
+function shareToX(text) {
+  const url = /^https?:/.test(location.href) ? location.href : "";
+  const params = new URLSearchParams({ text });
+  if (url) params.set("url", url);
+  window.open(`https://twitter.com/intent/tweet?${params.toString()}`, "_blank", "noopener,noreferrer");
+}
+
+function openRoundResultModal(rank, openedCount, gaveUp) {
+  const idol = state.currentIdol;
+  const isChallenge = state.mode === "challenge";
+  const isLastChallenge = isChallenge && state.challengeIndex >= 4;
+
+  const profileCells = HINT_DEFS.map(d => `
+    <div class="profile-cell">
+      <div class="profile-cell-k">${d.label}</div>
+      <div class="profile-cell-v">${escapeHtml(d.format(idol))}</div>
+    </div>
+  `).join("");
+
+  const nextBtnText = isChallenge
+    ? (isLastChallenge ? "5問チャレンジの総合結果を見る" : `次の問題へ（Q${state.challengeIndex + 2}/5）`)
+    : "次のアイドルに挑戦";
+
+  resultModalBody.innerHTML = `
+    <div class="result-hero">
+      <div class="rank-stamp rank-${rank.grade}">
+        <span class="rank-stamp-label">RANK</span>
+        <span class="rank-stamp-grade">${rank.grade}</span>
+      </div>
+      <div class="result-title">${gaveUp ? "ギブアップ… 正解のアイドルは" : `正解！ ${rank.title}`}</div>
+      <div class="result-idol-name">${escapeHtml(idol.name)}</div>
+      <div class="result-meta">
+        <span class="type-chip type-${idol.type}">${idol.type}</span>
+        <span>ヒント ${openedCount}/13 ・ ミス ${state.missCount}回 ・ ${rank.score}pt</span>
+      </div>
+    </div>
+
+    <div class="profile-table">${profileCells}</div>
+
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="modalNextBtn" type="button">${nextBtnText}</button>
+      ${!isChallenge ? `<button class="btn btn-x" id="modalShareBtn" type="button">Xで結果をポスト</button>` : ""}
+    </div>
+  `;
+
+  document.getElementById("modalNextBtn").addEventListener("click", () => {
+    if (isChallenge) {
+      if (isLastChallenge) {
+        openChallengeSummaryModal();
+      } else {
+        closeModal();
+        state.challengeIndex++;
+        startRound(state.challengeDeck[state.challengeIndex]);
+      }
+    } else {
+      closeModal();
+      startRound(pickNextFreeIdol());
+    }
+  });
+
+  const shareBtn = document.getElementById("modalShareBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", () => {
+      const statusText = gaveUp
+        ? `「${idol.name}」でギブアップ…（ランクE）`
+        : `ヒント${openedCount}/13個で「${idol.name}」を正解！ランク【${rank.grade}】（${rank.title}）`;
+      shareToX(`【ミリシタ アイドルあてゲーム】\n${statusText}\n正解図鑑：${savedStats.solved.length}/52名\n#ミリシタ #ミリオンライブ`);
+    });
+  }
+
+  resultModal.classList.add("show");
+  document.body.classList.add("modal-open");
+}
+
+function openChallengeSummaryModal() {
+  const totalScore = state.challengeHistory.reduce((s, h) => s + h.score, 0);
+  const totalRank = evaluateChallengeTotal(totalScore);
+
+  if (["SS", "S", "A"].includes(totalRank.grade)) {
+    launchConfetti();
+  }
+
+  const rows = state.challengeHistory.map((h, i) => `
+    <div class="summary-row">
+      <div class="summary-row-left">
+        <span>Q${i + 1}</span>
+        <span class="attr-dot dot-${h.idol.type}"></span>
+        <span>${escapeHtml(h.idol.name)}</span>
+      </div>
+      <div class="summary-row-right">
+        <span>${h.openedCount}/13</span>
+        <span>${h.score}pt</span>
+        <span class="mini-rank rank-${h.grade}">${h.grade}</span>
+      </div>
+    </div>
+  `).join("");
+
+  resultModalBody.innerHTML = `
+    <div class="result-hero">
+      <div class="rank-stamp rank-${totalRank.grade}">
+        <span class="rank-stamp-label">TOTAL</span>
+        <span class="rank-stamp-grade">${totalRank.grade}</span>
+      </div>
+      <div class="result-title">5問チャレンジ 総合結果</div>
+      <div class="result-idol-name">${totalScore} / 500 pt</div>
+      <div class="result-meta">${totalRank.title}</div>
+    </div>
+
+    <div class="challenge-summary-list">${rows}</div>
+
+    <div class="modal-actions">
+      <button class="btn btn-x" id="shareChallengeBtn" type="button">Xで結果をポスト</button>
+      <button class="btn btn-primary" id="retryChallengeBtn" type="button">もう一度5問</button>
+      <button class="btn btn-secondary" id="backToFreeBtn" type="button">フリーへ</button>
+    </div>
+  `;
+
+  document.getElementById("shareChallengeBtn").addEventListener("click", () => {
+    const grades = state.challengeHistory.map(h => h.grade).join(" / ");
+    shareToX(`【ミリシタ アイドルあてゲーム 5問チャレンジ】\n総合ランク【${totalRank.grade}】 ${totalScore}/500pt（${totalRank.title}）\n内訳：${grades}\n#ミリシタ #ミリオンライブ`);
+  });
+  document.getElementById("retryChallengeBtn").addEventListener("click", () => startMode("challenge"));
+  document.getElementById("backToFreeBtn").addEventListener("click", () => startMode("free"));
+}
+
+function closeModal() {
+  resultModal.classList.remove("show");
+  document.body.classList.remove("modal-open");
+}
+
+function updateFilterTabsUI() {
+  filterTabs.querySelectorAll(".filter-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.type === state.filterType);
+  });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// Confetti animation
+function launchConfetti() {
+  const canvas = document.getElementById("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ["#ff2b7a", "#2d6bff", "#f59e0b", "#10b981", "#a855f7", "#fb7185"];
+  const pieces = Array.from({ length: 85 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * canvas.height * 0.4,
+    w: 7 + Math.random() * 6,
+    h: 5 + Math.random() * 5,
+    vx: (Math.random() - 0.5) * 4,
+    vy: 2.8 + Math.random() * 4,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.22,
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+
+  let frame = 0;
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.05;
+      p.rot += p.vrot;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 120) {
+      requestAnimationFrame(tick);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+// Event Listeners
+document.getElementById("modeFreeBtn").addEventListener("click", () => startMode("free"));
+document.getElementById("modeChallengeBtn").addEventListener("click", () => startMode("challenge"));
+
+nextHintBtn.addEventListener("click", openNextRecommendedHint);
+openAllBtn.addEventListener("click", openAllHints);
+giveUpBtn.addEventListener("click", () => finishRound(true));
+
+mobileNextHintBtn.addEventListener("click", openNextRecommendedHint);
+mobileOpenAllBtn.addEventListener("click", openAllHints);
+mobileGiveUpBtn.addEventListener("click", () => finishRound(true));
+
+openSheetBtn.addEventListener("click", openAnswerSheet);
+closeSheetBtn.addEventListener("click", closeAnswerSheet);
+sheetBackdrop.addEventListener("click", closeAnswerSheet);
+document.getElementById("sheetHandleBar").addEventListener("click", closeAnswerSheet);
+
+window.addEventListener("resize", () => {
+  if (!isMobileView() && state.sheetOpen) {
+    closeAnswerSheet();
+  }
+});
+
+searchInput.addEventListener("input", (e) => {
+  state.searchQuery = e.target.value;
+  clearSearchBtn.classList.toggle("show", state.searchQuery.length > 0);
+  renderIdolList();
+});
+
+clearSearchBtn.addEventListener("click", () => {
+  state.searchQuery = "";
+  searchInput.value = "";
+  clearSearchBtn.classList.remove("show");
+  renderIdolList();
+  searchInput.focus();
+});
+
+filterTabs.addEventListener("click", (e) => {
+  const btn = e.target.closest(".filter-tab");
+  if (!btn) return;
+  state.filterType = btn.dataset.type;
+  updateFilterTabsUI();
+  renderIdolList();
+});
+
+// Init
+updateStatsUI();
+startMode("free");
+</script>
+</body>
+</html>
