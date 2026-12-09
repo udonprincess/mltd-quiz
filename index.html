@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ミリシタ アイドルあてゲーム｜765PRO LIVE THEATER</title>
-<meta name="description" content="765プロライブ劇場 全52名のプロフィールからアイドルを当てる非公式ファンメイドクイズ！少ないヒントで正解してSSランクを目指そう！">
+<meta name="description" content="765プロライブ劇場 全52名のプロフィールからアイドルを当てる非公式ファンメイドクイズ！少ないヒントで正解してSSランクを目指そう！各種縛りプレイにも対応！">
 <meta property="og:title" content="ミリシタ アイドルあてゲーム｜全52名プロフィールクイズ">
-<meta property="og:description" content="少ないヒントで正解するほど高ランク！765プロライブ劇場 全52名収録のアイドルあてクイズ。">
+<meta property="og:description" content="少ないヒントで正解するほど高ランク！一発勝負・数値のみ・時間制限などの縛りプレイも搭載した全52名アイドルあてクイズ。">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#ff2b7a">
@@ -21,6 +21,9 @@
     --angel: #f59e0b;
     --angel-light: #fffbeb;
     --angel-border: #fde08a;
+    --rule: #7c3aed;
+    --rule-light: #f5f3ff;
+    --rule-border: #ddd6fe;
 
     --bg: #f8f6fc;
     --surface: #ffffff;
@@ -91,7 +94,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .brand {
@@ -132,7 +135,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   .mode-switch {
@@ -146,7 +149,7 @@
   .mode-btn {
     border: none;
     background: transparent;
-    padding: 8px 14px;
+    padding: 8px 13px;
     min-height: 36px;
     border-radius: 9px;
     font-size: 0.84rem;
@@ -164,6 +167,50 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   }
 
+  .rules-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 7px 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #f8f9fd;
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .rules-trigger-btn:hover {
+    border-color: var(--rule);
+    background: var(--rule-light);
+    color: var(--rule);
+  }
+
+  .rules-trigger-btn.has-rules {
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+  }
+
+  .rules-count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    font-size: 0.72rem;
+    font-weight: 900;
+  }
+
   .stats-pill {
     display: inline-flex;
     align-items: center;
@@ -172,6 +219,7 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 7px 12px;
+    min-height: 40px;
     font-size: 0.8rem;
     color: var(--text-muted);
     font-weight: 600;
@@ -183,7 +231,57 @@
     font-weight: 800;
   }
 
-  /* Status Bar (sticks cleanly on mobile) */
+  /* Active Rules Banner */
+  .active-rules-bar {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #faf5ff, #fff1f7);
+    border: 1.5px solid var(--rule-border);
+    border-radius: 14px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    font-size: 0.78rem;
+  }
+
+  .active-rules-bar.show {
+    display: flex;
+  }
+
+  .active-rules-label {
+    font-weight: 900;
+    color: var(--rule);
+    margin-right: 2px;
+  }
+
+  .rule-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff;
+    color: var(--rule);
+    border: 1px solid var(--rule-border);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-weight: 800;
+    font-size: 0.75rem;
+  }
+
+  .rule-edit-link {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: var(--rule);
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: inherit;
+    padding: 2px 4px;
+  }
+
+  /* Status Bar */
   .status-bar {
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(8px);
@@ -225,11 +323,43 @@
     display: inline-flex;
   }
 
+  /* Timer Badge */
+  .timer-pill {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    font-weight: 900;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .timer-pill.show {
+    display: inline-flex;
+  }
+
+  .timer-pill.urgent {
+    background: #fff1f2;
+    border-color: #fb7185;
+    color: #e11d48;
+    animation: pulseUrgent 0.7s infinite alternate;
+  }
+
+  @keyframes pulseUrgent {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+  }
+
   .hint-meter {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    min-width: 150px;
+    min-width: 145px;
   }
 
   .hint-meter-top {
@@ -398,7 +528,7 @@
     font-weight: 600;
   }
 
-  /* Hint Cards Grid — Auto-height so long text NEVER clips */
+  /* Hint Cards Grid */
   .hints-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -422,14 +552,39 @@
     text-align: center;
   }
 
-  .hint-card:not(.revealed):hover {
+  .hint-card:not(.revealed):not(.locked):hover {
     border-color: var(--princess);
     background: linear-gradient(145deg, #fff5f9, #f5f0ff);
     transform: translateY(-2px);
   }
 
-  .hint-card:not(.revealed):active {
+  .hint-card:not(.revealed):not(.locked):active {
     transform: scale(0.97);
+  }
+
+  .hint-card.locked {
+    cursor: not-allowed;
+    border: 1.5px solid #e2e6f0;
+    background: repeating-linear-gradient(
+      -45deg,
+      #f3f5fa,
+      #f3f5fa 8px,
+      #eceff7 8px,
+      #eceff7 16px
+    );
+    opacity: 0.72;
+  }
+
+  .hint-card.sealed {
+    border-color: #e4d4f7;
+    background: repeating-linear-gradient(
+      -45deg,
+      #f7f3ff,
+      #f7f3ff 8px,
+      #efe8ff 8px,
+      #efe8ff 16px
+    );
+    opacity: 0.78;
   }
 
   .hint-card.revealed {
@@ -464,6 +619,11 @@
     border-radius: 999px;
     border: 1px solid #e1e7f5;
     margin-bottom: 4px;
+  }
+
+  .hint-card.sealed .hint-order {
+    color: var(--rule);
+    border-color: var(--rule-border);
   }
 
   .hint-front-label {
@@ -555,7 +715,8 @@
 
   .sheet-handle-bar,
   .sheet-close-btn,
-  .sheet-hints-strip {
+  .sheet-hints-strip,
+  .sheet-timer-badge {
     display: none;
   }
 
@@ -589,7 +750,6 @@
     margin-bottom: 10px;
   }
 
-  /* 16px prevents iOS Safari auto-zoom on focus */
   .search-input {
     width: 100%;
     padding: 11px 40px 11px 14px;
@@ -649,6 +809,11 @@
     cursor: pointer;
     transition: all 0.18s ease;
     font-family: inherit;
+  }
+
+  .filter-tab:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
   }
 
   .filter-tab.active[data-type="ALL"] { background: var(--text); color: #fff; border-color: var(--text); }
@@ -742,7 +907,7 @@
     font-weight: 600;
   }
 
-  /* Mobile Fixed Bottom Thumb Dock (Hidden on PC) */
+  /* Mobile Fixed Bottom Thumb Dock */
   .mobile-dock {
     display: none;
   }
@@ -756,7 +921,7 @@
     padding: 0 12px;
   }
 
-  /* Result Modal */
+  /* Modals (Result & Rules) */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -784,7 +949,7 @@
     background: #fff;
     border-radius: 22px;
     width: 100%;
-    max-width: 560px;
+    max-width: 580px;
     max-height: 90vh;
     max-height: 90dvh;
     overflow-y: auto;
@@ -800,6 +965,196 @@
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
+  /* Rules Modal Specific */
+  .rules-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .rules-modal-title {
+    font-size: 1.12rem;
+    font-weight: 900;
+  }
+
+  .icon-close-btn {
+    border: 1px solid var(--border);
+    background: #f4f6fb;
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .rules-section {
+    margin-bottom: 16px;
+  }
+
+  .rules-section-title {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .preset-btn {
+    border: 1.5px solid var(--border);
+    background: #f8f9fd;
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--rule);
+    background: var(--rule-light);
+    color: var(--rule);
+  }
+
+  .rule-toggle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  @media (max-width: 520px) {
+    .rule-toggle-grid { grid-template-columns: 1fr; }
+  }
+
+  .rule-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    border: 1.5px solid var(--border);
+    background: #fbfcff;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    user-select: none;
+  }
+
+  .rule-card.active {
+    border-color: var(--rule);
+    background: var(--rule-light);
+  }
+
+  .rule-card.disabled-by-parent {
+    opacity: 0.55;
+  }
+
+  .rule-card-title {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .rule-card-desc {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+
+  .toggle-switch {
+    position: relative;
+    width: 40px;
+    height: 23px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+    margin-top: 2px;
+  }
+
+  .toggle-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+  }
+
+  .rule-card.active .toggle-switch {
+    background: var(--rule);
+  }
+
+  .rule-card.active .toggle-switch::after {
+    transform: translateX(17px);
+  }
+
+  .seg-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+    gap: 6px;
+  }
+
+  .seg-btn {
+    border: 1.5px solid var(--border);
+    background: #f8f9fd;
+    color: var(--text-muted);
+    padding: 9px 8px;
+    min-height: 40px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+
+  .seg-btn.active {
+    background: var(--rule);
+    color: #fff;
+    border-color: var(--rule);
+  }
+
+  .pool-preview-box {
+    background: #f4f7ff;
+    border: 1px solid #d5e2ff;
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #25408f;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  /* Result Modal */
   .result-hero {
     text-align: center;
     padding-bottom: 16px;
@@ -860,6 +1215,14 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
+  }
+
+  .result-rules-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 8px;
   }
 
   .profile-table {
@@ -947,7 +1310,7 @@
   }
 
   .modal-actions .btn {
-    flex: 1 1 170px;
+    flex: 1 1 160px;
     min-height: 46px;
     font-size: 0.92rem;
   }
@@ -999,11 +1362,11 @@
     .header-controls {
       width: 100%;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .mode-switch {
-      flex: 1;
+      flex: 1 1 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
     }
@@ -1013,10 +1376,24 @@
       font-size: 0.8rem;
     }
 
+    .rules-trigger-btn {
+      flex: 1;
+      justify-content: center;
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      min-height: 38px;
+    }
+
     .stats-pill {
       padding: 6px 10px;
+      min-height: 38px;
       font-size: 0.74rem;
       gap: 6px;
+    }
+
+    .active-rules-bar {
+      padding: 8px 10px;
+      margin-bottom: 10px;
     }
 
     /* Compact Sticky Status Bar on Mobile */
@@ -1036,28 +1413,32 @@
       gap: 8px;
     }
 
+    .timer-pill {
+      padding: 4px 9px;
+      font-size: 0.84rem;
+    }
+
     .hint-meter {
       flex: 1;
-      min-width: 110px;
+      min-width: 96px;
     }
 
     .rank-preview {
       padding: 4px 8px;
-      gap: 8px;
+      gap: 7px;
     }
 
     .rank-preview-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
     }
 
     .rank-badge {
-      min-width: 40px;
-      height: 30px;
-      font-size: 1rem;
-      padding: 0 8px;
+      min-width: 38px;
+      height: 29px;
+      font-size: 0.96rem;
+      padding: 0 7px;
     }
 
-    /* Hide desktop action buttons in status bar (moved to thumb dock & under hints) */
     .status-actions {
       display: none;
     }
@@ -1080,7 +1461,6 @@
       font-size: 0.94rem;
     }
 
-    /* 2-column hint grid on phones */
     .hints-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
@@ -1124,12 +1504,12 @@
 
     .mobile-dock .btn {
       min-height: 48px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 10px 10px;
     }
 
-    /* Transform Answer Panel into a Slide-Up Bottom Sheet on Mobile */
+    /* Slide-Up Answer Sheet */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -1185,6 +1565,31 @@
       background: #d3dae8;
     }
 
+    .sheet-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sheet-timer-badge.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-timer-badge.urgent {
+      background: #fff1f2;
+      border-color: #fb7185;
+      color: #e11d48;
+    }
+
     .sheet-close-btn {
       display: inline-flex;
       align-items: center;
@@ -1201,7 +1606,6 @@
       min-height: 32px;
     }
 
-    /* Live Revealed-Hints Summary inside Mobile Answer Sheet */
     .sheet-hints-strip {
       display: flex;
       gap: 6px;
@@ -1254,23 +1658,12 @@
       padding: 18px 16px;
       border-radius: 20px;
     }
-
-    .profile-table {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-    }
   }
 
   @media (max-width: 370px) {
-    .idol-list {
-      grid-template-columns: 1fr;
-    }
+    .idol-list,
     .profile-table {
       grid-template-columns: 1fr;
-    }
-    .stats-pill {
-      width: 100%;
-      justify-content: center;
     }
   }
 </style>
@@ -1291,9 +1684,15 @@
 
     <div class="header-controls">
       <div class="mode-switch" role="tablist" aria-label="ゲームモード">
-        <button class="mode-btn active" id="modeFreeBtn" data-mode="free">フリーモード</button>
-        <button class="mode-btn" id="modeChallengeBtn" data-mode="challenge">5問チャレンジ</button>
+        <button class="mode-btn active" id="modeFreeBtn" data-mode="free" type="button">フリーモード</button>
+        <button class="mode-btn" id="modeChallengeBtn" data-mode="challenge" type="button">5問チャレンジ</button>
       </div>
+
+      <button class="rules-trigger-btn" id="openRulesBtn" type="button">
+        <span>縛り設定</span>
+        <span class="rules-count-pill" id="rulesCountPill" style="display:none">0</span>
+      </button>
+
       <div class="stats-pill" title="ブラウザに保存されます">
         <span>図鑑 <strong id="solvedCount">0</strong>/52</span>
         <span>|</span>
@@ -1302,14 +1701,22 @@
     </div>
   </header>
 
+  <!-- Active Restrictions Summary Bar -->
+  <div class="active-rules-bar" id="activeRulesBar"></div>
+
   <section class="status-bar">
     <div class="status-left">
-      <div class="challenge-progress" id="challengeProgress">Q 1 / 5 ・ 合計 0pt</div>
+      <div class="challenge-progress" id="challengeProgress">Q 1 / 5 ・ 0pt</div>
+
+      <div class="timer-pill" id="timerPill" aria-live="polite">
+        <span>⏱</span>
+        <span id="timerValue">30.0s</span>
+      </div>
 
       <div class="hint-meter">
         <div class="hint-meter-top">
           <span>ヒント開示</span>
-          <span><strong id="openedCount">1</strong> / 13</span>
+          <span><strong id="openedCount">1</strong> / <span id="maxHintDisplay">13</span></span>
         </div>
         <div class="meter-track">
           <div class="meter-fill" id="meterFill" style="width: 7.7%"></div>
@@ -1323,9 +1730,9 @@
     </div>
 
     <div class="status-actions">
-      <button class="btn btn-primary" id="nextHintBtn">＋ 次のヒントを開く</button>
-      <button class="btn btn-secondary" id="openAllBtn">すべて開示</button>
-      <button class="btn btn-danger-ghost" id="giveUpBtn">ギブアップ</button>
+      <button class="btn btn-primary" id="nextHintBtn" type="button">＋ 次のヒントを開く</button>
+      <button class="btn btn-secondary" id="openAllBtn" type="button">すべて開示</button>
+      <button class="btn btn-danger-ghost" id="giveUpBtn" type="button">ギブアップ</button>
     </div>
   </section>
 
@@ -1335,17 +1742,16 @@
       <div class="panel-header">
         <div class="panel-title">
           <span>ヒントカード</span>
-          <span class="panel-sub">タップで好きな項目を開示</span>
+          <span class="panel-sub" id="hintsPanelSub">タップで好きな項目を開示</span>
         </div>
         <span class="panel-sub" id="missCounter">ミス: 0回</span>
       </div>
 
       <div class="hints-grid" id="hintsGrid"></div>
 
-      <!-- Mobile secondary actions placed safely away from bottom thumb dock -->
       <div class="mobile-sub-actions">
-        <button class="btn btn-secondary" id="mobileOpenAllBtn">すべて開示する</button>
-        <button class="btn btn-danger-ghost" id="mobileGiveUpBtn">ギブアップ</button>
+        <button class="btn btn-secondary" id="mobileOpenAllBtn" type="button">すべて開示する</button>
+        <button class="btn btn-danger-ghost" id="mobileGiveUpBtn" type="button">ギブアップ</button>
       </div>
 
       <div class="rank-legend">
@@ -1373,10 +1779,12 @@
           <span>アイドルを選択して解答</span>
           <span class="panel-sub" id="candidateCount">52名表示中</span>
         </div>
-        <button class="sheet-close-btn" id="closeSheetBtn" type="button">✕ 閉じる</button>
+        <div class="sheet-header-right">
+          <span class="sheet-timer-badge" id="sheetTimerBadge">⏱ 30s</span>
+          <button class="sheet-close-btn" id="closeSheetBtn" type="button">✕ 閉じる</button>
+        </div>
       </div>
 
-      <!-- Mobile-only scrollable summary of revealed hints -->
       <div class="sheet-hints-strip" id="sheetHintsStrip" aria-label="開示済みヒント一覧"></div>
 
       <div class="feedback-toast wrong" id="feedbackToast"></div>
@@ -1408,6 +1816,110 @@
   <button class="btn btn-answer" id="openSheetBtn" type="button">解答を選ぶ（残52）</button>
 </div>
 
+<!-- Rules Settings Modal -->
+<div class="modal-backdrop" id="rulesModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="rules-modal-header">
+      <div class="rules-modal-title" id="rulesModalTitle">縛りプレイ設定</div>
+      <button class="icon-close-btn" id="closeRulesBtn" type="button" aria-label="閉じる">✕</button>
+    </div>
+
+    <div class="rules-section">
+      <div class="rules-section-title">おすすめプリセット（ワンタップ設定）</div>
+      <div class="preset-row">
+        <button class="preset-btn" data-preset="normal" type="button">通常（縛りなし）</button>
+        <button class="preset-btn" data-preset="gachi" type="button">ガチP仕様</button>
+        <button class="preset-btn" data-preset="numeric" type="button">データオタク</button>
+        <button class="preset-btn" data-preset="hell" type="button">地獄のP</button>
+      </div>
+    </div>
+
+    <div class="rules-section">
+      <div class="rules-section-title">推理ルールの縛り（重ねがけOK）</div>
+      <div class="rule-toggle-grid">
+        <div class="rule-card" id="toggleOneShot" role="switch" tabindex="0" aria-checked="false">
+          <div>
+            <div class="rule-card-title">一発勝負（ノーミス）</div>
+            <div class="rule-card-desc">1回でも間違えたら即終了（ランクE）</div>
+          </div>
+          <div class="toggle-switch"></div>
+        </div>
+
+        <div class="rule-card" id="toggleNumericOnly" role="switch" tabindex="0" aria-checked="false">
+          <div>
+            <div class="rule-card-title">数値データのみ</div>
+            <div class="rule-card-desc">出身地・趣味・特技・好きなもの・CVを封印</div>
+          </div>
+          <div class="toggle-switch"></div>
+        </div>
+
+        <div class="rule-card" id="toggleNoCV" role="switch" tabindex="0" aria-checked="false">
+          <div>
+            <div class="rule-card-title">CV封印</div>
+            <div class="rule-card-desc">声優名のヒントだけをロック</div>
+          </div>
+          <div class="toggle-switch"></div>
+        </div>
+
+        <div class="rule-card" id="toggleRandomReveal" role="switch" tabindex="0" aria-checked="false">
+          <div>
+            <div class="rule-card-title">ランダム開示</div>
+            <div class="rule-card-desc">カード選択不可・最初の1枚もランダム開示</div>
+          </div>
+          <div class="toggle-switch"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules-section">
+      <div class="rules-section-title">ヒント開示数の上限</div>
+      <div class="seg-row" id="segHintLimit">
+        <button class="seg-btn active" data-val="0" type="button">上限なし</button>
+        <button class="seg-btn" data-val="3" type="button">最大3個</button>
+        <button class="seg-btn" data-val="5" type="button">最大5個</button>
+      </div>
+    </div>
+
+    <div class="rules-section">
+      <div class="rules-section-title">1問あたりの制限時間</div>
+      <div class="seg-row" id="segTimeLimit">
+        <button class="seg-btn active" data-val="0" type="button">制限なし</button>
+        <button class="seg-btn" data-val="30" type="button">30秒</button>
+        <button class="seg-btn" data-val="60" type="button">60秒</button>
+      </div>
+    </div>
+
+    <div class="rules-section">
+      <div class="rules-section-title">出題対象：属性限定</div>
+      <div class="seg-row" id="segPoolType">
+        <button class="seg-btn active" data-val="ALL" type="button">すべて</button>
+        <button class="seg-btn" data-val="Princess" type="button">Princess</button>
+        <button class="seg-btn" data-val="Fairy" type="button">Fairy</button>
+        <button class="seg-btn" data-val="Angel" type="button">Angel</button>
+      </div>
+    </div>
+
+    <div class="rules-section">
+      <div class="rules-section-title">出題対象：グループ限定</div>
+      <div class="seg-row" id="segPoolGroup">
+        <button class="seg-btn active" data-val="ALL" type="button">全員 (52)</button>
+        <button class="seg-btn" data-val="AS" type="button">AS組 (13)</button>
+        <button class="seg-btn" data-val="Theater" type="button">シアター組 (39)</button>
+      </div>
+    </div>
+
+    <div class="pool-preview-box" id="poolPreviewBox">
+      <span>出題対象：<strong>52名</strong></span>
+      <span>使用可能ヒント：<strong>最大13個</strong></span>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="resetRulesBtn" type="button">縛りを全解除</button>
+      <button class="btn btn-primary" id="applyRulesBtn" type="button">この設定でスタート</button>
+    </div>
+  </div>
+</div>
+
 <!-- Result Modal -->
 <div class="modal-backdrop" id="resultModal">
   <div class="modal" role="dialog" aria-modal="true">
@@ -1433,7 +1945,8 @@ const IDOLS = [
     "hobby": "カラオケ、長電話",
     "skill": "お菓子作り",
     "like": "歌うこと",
-    "cv": "中村繪里子"
+    "cv": "中村繪里子",
+    "group": "AS"
   },
   {
     "name": "エミリー",
@@ -1451,7 +1964,8 @@ const IDOLS = [
     "hobby": "かるた遊び",
     "skill": "日本舞踊",
     "like": "抹茶",
-    "cv": "郁原ゆう"
+    "cv": "郁原ゆう",
+    "group": "Theater"
   },
   {
     "name": "春日未来",
@@ -1469,7 +1983,8 @@ const IDOLS = [
     "hobby": "可愛い髪留めを集めること",
     "skill": "歌うこと",
     "like": "ライブ",
-    "cv": "山崎はるか"
+    "cv": "山崎はるか",
+    "group": "Theater"
   },
   {
     "name": "我那覇響",
@@ -1487,7 +2002,8 @@ const IDOLS = [
     "hobby": "編み物、卓球",
     "skill": "家事全般",
     "like": "散歩、動物",
-    "cv": "沼倉愛美"
+    "cv": "沼倉愛美",
+    "group": "AS"
   },
   {
     "name": "菊地真",
@@ -1505,7 +2021,8 @@ const IDOLS = [
     "hobby": "スポーツ全般",
     "skill": "空手、ダンス",
     "like": "ぬいぐるみ",
-    "cv": "平田宏美"
+    "cv": "平田宏美",
+    "group": "AS"
   },
   {
     "name": "高坂海美",
@@ -1523,7 +2040,8 @@ const IDOLS = [
     "hobby": "ボルダリング",
     "skill": "バレエ",
     "like": "女子力！",
-    "cv": "上田麗奈"
+    "cv": "上田麗奈",
+    "group": "Theater"
   },
   {
     "name": "佐竹美奈子",
@@ -1541,7 +2059,8 @@ const IDOLS = [
     "hobby": "格闘ゲーム",
     "skill": "料理",
     "like": "友達との長電話",
-    "cv": "大関英里"
+    "cv": "大関英里",
+    "group": "Theater"
   },
   {
     "name": "高山紗代子",
@@ -1559,7 +2078,8 @@ const IDOLS = [
     "hobby": "ハリネズミの飼育、日記",
     "skill": "一晩寝ると元気になれる",
     "like": "友達、アイドル仲間、たい焼き",
-    "cv": "駒形友梨"
+    "cv": "駒形友梨",
+    "group": "Theater"
   },
   {
     "name": "田中琴葉",
@@ -1577,7 +2097,8 @@ const IDOLS = [
     "hobby": "お風呂",
     "skill": "フェンシング",
     "like": "アイス",
-    "cv": "種田梨沙"
+    "cv": "種田梨沙",
+    "group": "Theater"
   },
   {
     "name": "徳川まつり",
@@ -1595,7 +2116,8 @@ const IDOLS = [
     "hobby": "漫画あつめ",
     "skill": "演技",
     "like": "焼きマシュマロ、ウミウシ",
-    "cv": "諏訪彩花"
+    "cv": "諏訪彩花",
+    "group": "Theater"
   },
   {
     "name": "中谷育",
@@ -1613,7 +2135,8 @@ const IDOLS = [
     "hobby": "アニメ鑑賞",
     "skill": "早起き",
     "like": "おかあさん",
-    "cv": "原嶋あかり"
+    "cv": "原嶋あかり",
+    "group": "Theater"
   },
   {
     "name": "七尾百合子",
@@ -1631,7 +2154,8 @@ const IDOLS = [
     "hobby": "読書",
     "skill": "ペン回し",
     "like": "おはぎ",
-    "cv": "伊藤美来"
+    "cv": "伊藤美来",
+    "group": "Theater"
   },
   {
     "name": "萩原雪歩",
@@ -1649,7 +2173,8 @@ const IDOLS = [
     "hobby": "MY詩集を書くこと",
     "skill": "日本茶をいれること",
     "like": "ブログ",
-    "cv": "浅倉杏美"
+    "cv": "浅倉杏美",
+    "group": "AS"
   },
   {
     "name": "福田のり子",
@@ -1667,7 +2192,8 @@ const IDOLS = [
     "hobby": "格闘技観戦",
     "skill": "バイクの運転",
     "like": "焼肉",
-    "cv": "浜崎奈々"
+    "cv": "浜崎奈々",
+    "group": "Theater"
   },
   {
     "name": "松田亜利沙",
@@ -1685,7 +2211,8 @@ const IDOLS = [
     "hobby": "アイドルのデータ集め、カメラ",
     "skill": "アイドルの変装を見破れる",
     "like": "ファミレスのデザート",
-    "cv": "村川梨衣"
+    "cv": "村川梨衣",
+    "group": "Theater"
   },
   {
     "name": "矢吹可奈",
@@ -1703,7 +2230,8 @@ const IDOLS = [
     "hobby": "なんでも歌にすること",
     "skill": "合唱",
     "like": "屋上で歌うこと",
-    "cv": "木戸衣吹"
+    "cv": "木戸衣吹",
+    "group": "Theater"
   },
   {
     "name": "横山奈緒",
@@ -1721,7 +2249,8 @@ const IDOLS = [
     "hobby": "銭湯＆温泉巡り",
     "skill": "スタミナがある",
     "like": "友達とおしゃべり",
-    "cv": "渡部優衣"
+    "cv": "渡部優衣",
+    "group": "Theater"
   },
   {
     "name": "秋月律子",
@@ -1739,7 +2268,8 @@ const IDOLS = [
     "hobby": "資格取得、ボランティア",
     "skill": "分析・実践",
     "like": "ゲーム、小説",
-    "cv": "若林直美"
+    "cv": "若林直美",
+    "group": "AS"
   },
   {
     "name": "如月千早",
@@ -1757,7 +2287,8 @@ const IDOLS = [
     "hobby": "音楽鑑賞、写真",
     "skill": "歌",
     "like": "トレーニング",
-    "cv": "今井麻美"
+    "cv": "今井麻美",
+    "group": "AS"
   },
   {
     "name": "北沢志保",
@@ -1775,7 +2306,8 @@ const IDOLS = [
     "hobby": "お気に入りの絵本を探すこと",
     "skill": "記憶力、集中力が高い",
     "like": "ぬいぐるみ",
-    "cv": "雨宮天"
+    "cv": "雨宮天",
+    "group": "Theater"
   },
   {
     "name": "四条貴音",
@@ -1793,7 +2325,8 @@ const IDOLS = [
     "hobby": "天体観測、歴史",
     "skill": "直感",
     "like": "ラーメン",
-    "cv": "原由実"
+    "cv": "原由実",
+    "group": "AS"
   },
   {
     "name": "ジュリア",
@@ -1811,7 +2344,8 @@ const IDOLS = [
     "hobby": "なし",
     "skill": "ギター",
     "like": "パンクロック",
-    "cv": "愛美"
+    "cv": "愛美",
+    "group": "Theater"
   },
   {
     "name": "白石紬",
@@ -1829,7 +2363,8 @@ const IDOLS = [
     "hobby": "庭園、甘味処巡り",
     "skill": "着物の着付け、三味線",
     "like": "和スイーツ",
-    "cv": "南早紀"
+    "cv": "南早紀",
+    "group": "Theater"
   },
   {
     "name": "周防桃子",
@@ -1847,7 +2382,8 @@ const IDOLS = [
     "hobby": "かわいいシール集め",
     "skill": "演技や台詞の暗記",
     "like": "ホットケーキ",
-    "cv": "渡部恵子"
+    "cv": "渡部恵子",
+    "group": "Theater"
   },
   {
     "name": "天空橋朋花",
@@ -1865,7 +2401,8 @@ const IDOLS = [
     "hobby": "ファンに喜んでもらうこと",
     "skill": "口げんか、礼儀作法",
     "like": "かわいい扇子",
-    "cv": "小岩井ことり"
+    "cv": "小岩井ことり",
+    "group": "Theater"
   },
   {
     "name": "所恵美",
@@ -1883,7 +2420,8 @@ const IDOLS = [
     "hobby": "カラオケ",
     "skill": "人の誕生日を覚えること",
     "like": "友達、ドリンクバー",
-    "cv": "藤井ゆきよ"
+    "cv": "藤井ゆきよ",
+    "group": "Theater"
   },
   {
     "name": "永吉昴",
@@ -1901,7 +2439,8 @@ const IDOLS = [
     "hobby": "野球",
     "skill": "変化球、家事全般",
     "like": "アイドル",
-    "cv": "斉藤佑圭"
+    "cv": "斉藤佑圭",
+    "group": "Theater"
   },
   {
     "name": "二階堂千鶴",
@@ -1919,7 +2458,8 @@ const IDOLS = [
     "hobby": "カフェでアパレル誌チェック",
     "skill": "人の名前と顔を忘れない",
     "like": "憧れの目で見られること",
-    "cv": "野村香菜子"
+    "cv": "野村香菜子",
+    "group": "Theater"
   },
   {
     "name": "舞浜歩",
@@ -1937,7 +2477,8 @@ const IDOLS = [
     "hobby": "ショッピング",
     "skill": "ダンス",
     "like": "わさび",
-    "cv": "戸田めぐみ"
+    "cv": "戸田めぐみ",
+    "group": "Theater"
   },
   {
     "name": "真壁瑞希",
@@ -1955,7 +2496,8 @@ const IDOLS = [
     "hobby": "手品",
     "skill": "バトントワリング",
     "like": "クロスワードパズル",
-    "cv": "阿部里果"
+    "cv": "阿部里果",
+    "group": "Theater"
   },
   {
     "name": "水瀬伊織",
@@ -1973,7 +2515,8 @@ const IDOLS = [
     "hobby": "海外旅行、食べ歩き",
     "skill": "ショッピング",
     "like": "果汁100%オレンジジュース",
-    "cv": "釘宮理恵"
+    "cv": "釘宮理恵",
+    "group": "AS"
   },
   {
     "name": "最上静香",
@@ -1991,7 +2534,8 @@ const IDOLS = [
     "hobby": "テニス",
     "skill": "ピアノ",
     "like": "うどん",
-    "cv": "田所あずさ"
+    "cv": "田所あずさ",
+    "group": "Theater"
   },
   {
     "name": "百瀬莉緒",
@@ -2009,7 +2553,8 @@ const IDOLS = [
     "hobby": "ヨガエクササイズ",
     "skill": "メイク",
     "like": "可愛くてセクシーな服",
-    "cv": "山口立花子"
+    "cv": "山口立花子",
+    "group": "Theater"
   },
   {
     "name": "ロコ",
@@ -2027,7 +2572,8 @@ const IDOLS = [
     "hobby": "物を作ること",
     "skill": "目を閉じたまま歩ける",
     "like": "ハト",
-    "cv": "中村温姫"
+    "cv": "中村温姫",
+    "group": "Theater"
   },
   {
     "name": "伊吹翼",
@@ -2045,7 +2591,8 @@ const IDOLS = [
     "hobby": "遊びの計画をたてること",
     "skill": "じゃんけん",
     "like": "ビーフステーキ",
-    "cv": "Machico"
+    "cv": "Machico",
+    "group": "Theater"
   },
   {
     "name": "大神環",
@@ -2063,7 +2610,8 @@ const IDOLS = [
     "hobby": "探検",
     "skill": "石切り",
     "like": "アスレチックランド",
-    "cv": "稲川英里"
+    "cv": "稲川英里",
+    "group": "Theater"
   },
   {
     "name": "北上麗花",
@@ -2081,7 +2629,8 @@ const IDOLS = [
     "hobby": "登山",
     "skill": "肺活量が大きい",
     "like": "ドライブ",
-    "cv": "平山笑美"
+    "cv": "平山笑美",
+    "group": "Theater"
   },
   {
     "name": "木下ひなた",
@@ -2099,7 +2648,8 @@ const IDOLS = [
     "hobby": "ガーデニング",
     "skill": "天気を当てること",
     "like": "おばあちゃん",
-    "cv": "田村奈央"
+    "cv": "田村奈央",
+    "group": "Theater"
   },
   {
     "name": "桜守歌織",
@@ -2117,7 +2667,8 @@ const IDOLS = [
     "hobby": "乗馬",
     "skill": "合唱、ゴルフ",
     "like": "子ども、洋菓子",
-    "cv": "香里有佐"
+    "cv": "香里有佐",
+    "group": "Theater"
   },
   {
     "name": "篠宮可憐",
@@ -2135,7 +2686,8 @@ const IDOLS = [
     "hobby": "アロマテラピー",
     "skill": "ポーカーフェイス",
     "like": "お風呂",
-    "cv": "近藤唯"
+    "cv": "近藤唯",
+    "group": "Theater"
   },
   {
     "name": "島原エレナ",
@@ -2153,7 +2705,8 @@ const IDOLS = [
     "hobby": "パーティー",
     "skill": "サンバを踊ること",
     "like": "みんなで騒ぐこと",
-    "cv": "角元明日香"
+    "cv": "角元明日香",
+    "group": "Theater"
   },
   {
     "name": "高槻やよい",
@@ -2171,7 +2724,8 @@ const IDOLS = [
     "hobby": "オセロ、野球",
     "skill": "節約、家庭菜園",
     "like": "家族",
-    "cv": "仁後真耶子"
+    "cv": "仁後真耶子",
+    "group": "AS"
   },
   {
     "name": "豊川風花",
@@ -2189,7 +2743,8 @@ const IDOLS = [
     "hobby": "献血",
     "skill": "息を止めること、注射",
     "like": "猫",
-    "cv": "末柄里恵"
+    "cv": "末柄里恵",
+    "group": "Theater"
   },
   {
     "name": "野々原茜",
@@ -2207,7 +2762,8 @@ const IDOLS = [
     "hobby": "スキップ",
     "skill": "インラインスケート",
     "like": "プリン",
-    "cv": "小笠原早紀"
+    "cv": "小笠原早紀",
+    "group": "Theater"
   },
   {
     "name": "箱崎星梨花",
@@ -2225,7 +2781,8 @@ const IDOLS = [
     "hobby": "バイオリン",
     "skill": "アジリティのハンドラー",
     "like": "紅茶、クッキー",
-    "cv": "麻倉もも"
+    "cv": "麻倉もも",
+    "group": "Theater"
   },
   {
     "name": "馬場このみ",
@@ -2243,7 +2800,8 @@ const IDOLS = [
     "hobby": "北米ドラマ鑑賞",
     "skill": "麻雀",
     "like": "日本酒",
-    "cv": "髙橋ミナミ"
+    "cv": "髙橋ミナミ",
+    "group": "Theater"
   },
   {
     "name": "双海亜美",
@@ -2261,7 +2819,8 @@ const IDOLS = [
     "hobby": "メール、エコ",
     "skill": "モノマネ",
     "like": "遊ぶこと",
-    "cv": "下田麻美"
+    "cv": "下田麻美",
+    "group": "AS"
   },
   {
     "name": "双海真美",
@@ -2279,7 +2838,8 @@ const IDOLS = [
     "hobby": "メール、ぼんさい",
     "skill": "モノマネ",
     "like": "遊ぶこと",
-    "cv": "下田麻美"
+    "cv": "下田麻美",
+    "group": "AS"
   },
   {
     "name": "星井美希",
@@ -2297,7 +2857,8 @@ const IDOLS = [
     "hobby": "友達とおしゃべり、ネイルアート",
     "skill": "寝ること",
     "like": "おにぎり、いちごババロア",
-    "cv": "長谷川明子"
+    "cv": "長谷川明子",
+    "group": "AS"
   },
   {
     "name": "三浦あずさ",
@@ -2315,7 +2876,8 @@ const IDOLS = [
     "hobby": "犬の散歩",
     "skill": "占い",
     "like": "カフェ巡り",
-    "cv": "たかはし智秋"
+    "cv": "たかはし智秋",
+    "group": "AS"
   },
   {
     "name": "宮尾美也",
@@ -2333,7 +2895,8 @@ const IDOLS = [
     "hobby": "囲碁、将棋",
     "skill": "視力が高い",
     "like": "サンドイッチ",
-    "cv": "桐谷蝶々"
+    "cv": "桐谷蝶々",
+    "group": "Theater"
   },
   {
     "name": "望月杏奈",
@@ -2351,30 +2914,42 @@ const IDOLS = [
     "hobby": "オンラインゲーム",
     "skill": "タイピング",
     "like": "かわいいもの",
-    "cv": "夏川椎菜"
+    "cv": "夏川椎菜",
+    "group": "Theater"
   }
 ];
 
 const HINT_DEFS = [
-  { key: "type",     label: "タイプ",       format: (i) => i.type },
-  { key: "blood",    label: "血液型",       format: (i) => i.blood },
-  { key: "hand",     label: "利き手",       format: (i) => i.hand + "利き" },
-  { key: "zodiac",   label: "星座",         format: (i) => i.zodiac },
-  { key: "age",      label: "年齢",         format: (i) => i.age },
-  { key: "hw",       label: "身長・体重",   format: (i) => `${i.height} / ${i.weight}` },
-  { key: "bwh",      label: "スリーサイズ", format: (i) => i.bwh },
-  { key: "origin",   label: "出身地",       format: (i) => i.origin },
-  { key: "birthday", label: "誕生日",       format: (i) => i.birthday },
-  { key: "hobby",    label: "趣味",         format: (i) => i.hobby },
-  { key: "skill",    label: "特技",         format: (i) => i.skill },
-  { key: "like",     label: "好きなもの",   format: (i) => i.like },
-  { key: "cv",       label: "CV",           format: (i) => i.cv }
+  { key: "type",     label: "タイプ",       numeric: true,  format: (i) => i.type },
+  { key: "blood",    label: "血液型",       numeric: true,  format: (i) => i.blood },
+  { key: "hand",     label: "利き手",       numeric: true,  format: (i) => i.hand + "利き" },
+  { key: "zodiac",   label: "星座",         numeric: true,  format: (i) => i.zodiac },
+  { key: "age",      label: "年齢",         numeric: true,  format: (i) => i.age },
+  { key: "hw",       label: "身長・体重",   numeric: true,  format: (i) => `${i.height} / ${i.weight}` },
+  { key: "bwh",      label: "スリーサイズ", numeric: true,  format: (i) => i.bwh },
+  { key: "origin",   label: "出身地",       numeric: false, format: (i) => i.origin },
+  { key: "birthday", label: "誕生日",       numeric: true,  format: (i) => i.birthday },
+  { key: "hobby",    label: "趣味",         numeric: false, format: (i) => i.hobby },
+  { key: "skill",    label: "特技",         numeric: false, format: (i) => i.skill },
+  { key: "like",     label: "好きなもの",   numeric: false, format: (i) => i.like },
+  { key: "cv",       label: "CV",           numeric: false, format: (i) => i.cv }
 ];
 
 const RANK_ORDER = ["SS", "S", "A", "B", "C", "D", "E"];
 
-function evaluateRank(openedCount, gaveUp = false) {
-  if (gaveUp) return { grade: "E", title: "次回リベンジ！", score: 0 };
+const DEFAULT_RULES = {
+  oneShot: false,
+  numericOnly: false,
+  noCV: false,
+  randomReveal: false,
+  hintLimit: 0,      // 0 = none, 3, 5
+  timeLimit: 0,      // 0 = none, 30, 60
+  poolType: "ALL",   // "ALL" | "Princess" | "Fairy" | "Angel"
+  poolGroup: "ALL"   // "ALL" | "AS" | "Theater"
+};
+
+function evaluateRank(openedCount, failed = false) {
+  if (failed) return { grade: "E", title: "次回リベンジ！", score: 0 };
   if (openedCount <= 2)  return { grade: "SS", title: "神プロデューサー", score: 100 };
   if (openedCount <= 4)  return { grade: "S",  title: "敏腕プロデューサー", score: 85 };
   if (openedCount <= 6)  return { grade: "A",  title: "ベテランP", score: 70 };
@@ -2383,17 +2958,21 @@ function evaluateRank(openedCount, gaveUp = false) {
   return { grade: "D", title: "見習いP", score: 20 };
 }
 
-function evaluateChallengeTotal(totalScore) {
-  if (totalScore >= 460) return { grade: "SS", title: "トッププロデューサー！" };
-  if (totalScore >= 390) return { grade: "S",  title: "超敏腕プロデューサー！" };
-  if (totalScore >= 310) return { grade: "A",  title: "頼れるベテランP！" };
-  if (totalScore >= 230) return { grade: "B",  title: "一人前のシアターP！" };
-  if (totalScore >= 140) return { grade: "C",  title: "成長中の駆け出しP！" };
+function evaluateChallengeTotal(totalScore, questionCount) {
+  const maxScore = questionCount * 100;
+  const ratio = maxScore > 0 ? totalScore / maxScore : 0;
+  if (ratio >= 0.92) return { grade: "SS", title: "トッププロデューサー！" };
+  if (ratio >= 0.78) return { grade: "S",  title: "超敏腕プロデューサー！" };
+  if (ratio >= 0.62) return { grade: "A",  title: "頼れるベテランP！" };
+  if (ratio >= 0.46) return { grade: "B",  title: "一人前のシアターP！" };
+  if (ratio >= 0.28) return { grade: "C",  title: "成長中の駆け出しP！" };
   return { grade: "D", title: "これからもっと知っていこう！" };
 }
 
-// Persistent stats
+// Persistent stats & rules
 const STORAGE_KEY = "mltd_idol_quiz_stats_v1";
+const RULES_KEY = "mltd_idol_quiz_rules_v1";
+
 let savedStats = { solved: [], bestRank: null };
 try {
   const raw = localStorage.getItem(STORAGE_KEY);
@@ -2404,16 +2983,77 @@ try {
   }
 } catch (_) {}
 
+let rules = { ...DEFAULT_RULES };
+try {
+  const rawRules = localStorage.getItem(RULES_KEY);
+  if (rawRules) {
+    const p = JSON.parse(rawRules);
+    rules = {
+      oneShot: Boolean(p.oneShot),
+      numericOnly: Boolean(p.numericOnly),
+      noCV: Boolean(p.noCV),
+      randomReveal: Boolean(p.randomReveal),
+      hintLimit: [0, 3, 5].includes(Number(p.hintLimit)) ? Number(p.hintLimit) : 0,
+      timeLimit: [0, 30, 60].includes(Number(p.timeLimit)) ? Number(p.timeLimit) : 0,
+      poolType: ["ALL", "Princess", "Fairy", "Angel"].includes(p.poolType) ? p.poolType : "ALL",
+      poolGroup: ["ALL", "AS", "Theater"].includes(p.poolGroup) ? p.poolGroup : "ALL"
+    };
+  }
+} catch (_) {}
+
+let draftRules = { ...rules };
+
 function persistStats() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStats));
-  } catch (_) {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStats)); } catch (_) {}
   updateStatsUI();
+}
+
+function persistRules() {
+  try { localStorage.setItem(RULES_KEY, JSON.stringify(rules)); } catch (_) {}
 }
 
 function updateStatsUI() {
   document.getElementById("solvedCount").textContent = savedStats.solved.length;
   document.getElementById("bestRankLabel").textContent = savedStats.bestRank || "-";
+}
+
+// Rule helpers
+function getPool(r = rules) {
+  return IDOLS.filter(idol => {
+    if (r.poolType !== "ALL" && idol.type !== r.poolType) return false;
+    if (r.poolGroup !== "ALL" && idol.group !== r.poolGroup) return false;
+    return true;
+  });
+}
+
+function isHintSealed(def, r = rules) {
+  if (r.numericOnly && !def.numeric) return true;
+  if (r.noCV && def.key === "cv") return true;
+  return false;
+}
+
+function getAllowedHintDefs(r = rules) {
+  return HINT_DEFS.filter(def => !isHintSealed(def, r));
+}
+
+function getMaxHints(r = rules) {
+  const allowedCount = getAllowedHintDefs(r).length;
+  if (r.hintLimit > 0) return Math.min(r.hintLimit, allowedCount);
+  return allowedCount;
+}
+
+function getActiveRuleLabels(r = rules) {
+  const labels = [];
+  if (r.oneShot) labels.push("一発勝負");
+  if (r.numericOnly) labels.push("数値のみ");
+  else if (r.noCV) labels.push("CV封印");
+  if (r.randomReveal) labels.push("ランダム開示");
+  if (r.hintLimit > 0) labels.push(`ヒント上限${r.hintLimit}個`);
+  if (r.timeLimit > 0) labels.push(`制限時間${r.timeLimit}秒`);
+  if (r.poolType !== "ALL") labels.push(`${r.poolType}限定`);
+  if (r.poolGroup === "AS") labels.push("AS組限定");
+  if (r.poolGroup === "Theater") labels.push("シアター組限定");
+  return labels;
 }
 
 // Game State
@@ -2431,16 +3071,23 @@ let state = {
   challengeDeck: [],
   challengeIndex: 0,
   challengeHistory: [],
-  sheetOpen: false
+  sheetOpen: false,
+  // Timer
+  timerId: null,
+  remainingMs: 0,
+  lastTickAt: 0,
+  timerPaused: false
 };
 
 // DOM Refs
 const hintsGrid = document.getElementById("hintsGrid");
+const hintsPanelSub = document.getElementById("hintsPanelSub");
 const idolList = document.getElementById("idolList");
 const searchInput = document.getElementById("searchInput");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
 const filterTabs = document.getElementById("filterTabs");
 const openedCountEl = document.getElementById("openedCount");
+const maxHintDisplayEl = document.getElementById("maxHintDisplay");
 const meterFillEl = document.getElementById("meterFill");
 const rankBadgeEl = document.getElementById("rankBadge");
 const rankTitleEl = document.getElementById("rankTitleText");
@@ -2458,9 +3105,17 @@ const closeSheetBtn = document.getElementById("closeSheetBtn");
 const answerPanel = document.getElementById("answerPanel");
 const sheetBackdrop = document.getElementById("sheetBackdrop");
 const sheetHintsStrip = document.getElementById("sheetHintsStrip");
+const sheetTimerBadge = document.getElementById("sheetTimerBadge");
 const challengeProgressEl = document.getElementById("challengeProgress");
+const timerPill = document.getElementById("timerPill");
+const timerValue = document.getElementById("timerValue");
 const resultModal = document.getElementById("resultModal");
 const resultModalBody = document.getElementById("resultModalBody");
+const rulesModal = document.getElementById("rulesModal");
+const openRulesBtn = document.getElementById("openRulesBtn");
+const rulesCountPill = document.getElementById("rulesCountPill");
+const activeRulesBar = document.getElementById("activeRulesBar");
+const modeChallengeBtn = document.getElementById("modeChallengeBtn");
 
 function shuffle(arr) {
   const copy = [...arr];
@@ -2479,12 +3134,81 @@ function isMobileView() {
   return window.innerWidth <= 900;
 }
 
+// Timer functions
+function stopTimer() {
+  if (state.timerId !== null) {
+    clearInterval(state.timerId);
+    state.timerId = null;
+  }
+  state.timerPaused = false;
+}
+
+function renderTimerUI() {
+  if (rules.timeLimit <= 0) {
+    timerPill.classList.remove("show", "urgent");
+    sheetTimerBadge.classList.remove("show", "urgent");
+    return;
+  }
+  const sec = Math.max(0, state.remainingMs / 1000);
+  const urgent = sec <= 10 && !state.roundFinished;
+  timerPill.classList.add("show");
+  timerPill.classList.toggle("urgent", urgent);
+  timerValue.textContent = sec < 10 ? `${sec.toFixed(1)}s` : `${Math.ceil(sec)}s`;
+
+  sheetTimerBadge.classList.add("show");
+  sheetTimerBadge.classList.toggle("urgent", urgent);
+  sheetTimerBadge.textContent = `⏱ ${Math.ceil(sec)}s`;
+}
+
+function startTimer() {
+  stopTimer();
+  if (rules.timeLimit <= 0) {
+    renderTimerUI();
+    return;
+  }
+  state.remainingMs = rules.timeLimit * 1000;
+  state.lastTickAt = Date.now();
+  state.timerPaused = false;
+  renderTimerUI();
+
+  state.timerId = setInterval(() => {
+    if (state.timerPaused || state.roundFinished) return;
+    const now = Date.now();
+    const dt = now - state.lastTickAt;
+    state.lastTickAt = now;
+    state.remainingMs -= dt;
+    if (state.remainingMs <= 0) {
+      state.remainingMs = 0;
+      renderTimerUI();
+      stopTimer();
+      finishRound("timeout");
+    } else {
+      renderTimerUI();
+    }
+  }, 100);
+}
+
+function pauseTimer() {
+  if (state.timerId !== null && !state.timerPaused) {
+    state.timerPaused = true;
+  }
+}
+
+function resumeTimer() {
+  if (state.timerId !== null && state.timerPaused && !state.roundFinished) {
+    state.lastTickAt = Date.now();
+    state.timerPaused = false;
+  }
+}
+
+// Answer Sheet (Mobile)
 function openAnswerSheet() {
   if (!isMobileView() || state.roundFinished) return;
   state.sheetOpen = true;
   answerPanel.classList.add("open");
   sheetBackdrop.classList.add("open");
   document.body.classList.add("sheet-open");
+  sheetHintsStrip.scrollLeft = sheetHintsStrip.scrollWidth;
 }
 
 function closeAnswerSheet() {
@@ -2498,16 +3222,42 @@ function closeAnswerSheet() {
 }
 
 function pickNextFreeIdol() {
+  const pool = getPool();
   if (state.freeDeck.length === 0) {
-    const unsolved = shuffle(IDOLS.filter(i => !savedStats.solved.includes(i.name)));
-    const solved = shuffle(IDOLS.filter(i => savedStats.solved.includes(i.name)));
+    const unsolved = shuffle(pool.filter(i => !savedStats.solved.includes(i.name)));
+    const solved = shuffle(pool.filter(i => savedStats.solved.includes(i.name)));
     state.freeDeck = [...unsolved, ...solved];
-    if (state.currentIdol && state.freeDeck[0].name === state.currentIdol.name && state.freeDeck.length > 1) {
+    if (state.currentIdol && state.freeDeck.length > 1 && state.freeDeck[0].name === state.currentIdol.name) {
       const first = state.freeDeck.shift();
       state.freeDeck.push(first);
     }
   }
   return state.freeDeck.shift();
+}
+
+function updateActiveRulesUI() {
+  const labels = getActiveRuleLabels();
+  const count = labels.length;
+  openRulesBtn.classList.toggle("has-rules", count > 0);
+  if (count > 0) {
+    rulesCountPill.style.display = "inline-flex";
+    rulesCountPill.textContent = count;
+    activeRulesBar.classList.add("show");
+    activeRulesBar.innerHTML = `
+      <span class="active-rules-label">縛り中：</span>
+      ${labels.map(l => `<span class="rule-chip">${escapeHtml(l)}</span>`).join("")}
+      <button class="rule-edit-link" id="inlineEditRulesBtn" type="button">設定変更</button>
+    `;
+    document.getElementById("inlineEditRulesBtn").addEventListener("click", openRulesModal);
+  } else {
+    rulesCountPill.style.display = "none";
+    activeRulesBar.classList.remove("show");
+    activeRulesBar.innerHTML = "";
+  }
+
+  const poolCount = getPool().length;
+  const challengeCount = Math.min(5, poolCount);
+  modeChallengeBtn.textContent = `${challengeCount}問チャレンジ`;
 }
 
 function startMode(mode) {
@@ -2516,9 +3266,13 @@ function startMode(mode) {
   document.getElementById("modeChallengeBtn").classList.toggle("active", mode === "challenge");
   closeAnswerSheet();
   closeModal();
+  state.freeDeck = [];
+  updateActiveRulesUI();
 
   if (mode === "challenge") {
-    state.challengeDeck = shuffle(IDOLS).slice(0, 5);
+    const pool = getPool();
+    const count = Math.min(5, pool.length);
+    state.challengeDeck = shuffle(pool).slice(0, count);
     state.challengeIndex = 0;
     state.challengeHistory = [];
     startRound(state.challengeDeck[0]);
@@ -2527,14 +3281,23 @@ function startMode(mode) {
   }
 }
 
+function pickInitialHintKey() {
+  const allowed = getAllowedHintDefs();
+  if (rules.randomReveal) {
+    return allowed[Math.floor(Math.random() * allowed.length)].key;
+  }
+  return allowed[0].key;
+}
+
 function startRound(idol) {
   state.currentIdol = idol;
-  state.revealedKeys = new Set([HINT_DEFS[0].key]);
-  state.lastOpenedKey = HINT_DEFS[0].key;
+  const firstKey = pickInitialHintKey();
+  state.revealedKeys = new Set([firstKey]);
+  state.lastOpenedKey = firstKey;
   state.eliminatedNames = new Set();
   state.missCount = 0;
   state.roundFinished = false;
-  state.filterType = "ALL";
+  state.filterType = rules.poolType !== "ALL" ? rules.poolType : "ALL";
   state.searchQuery = "";
 
   searchInput.value = "";
@@ -2545,26 +3308,44 @@ function startRound(idol) {
   renderHints();
   renderStatus();
   renderIdolList();
+  startTimer();
 
   if (isMobileView()) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 }
 
+function canOpenMoreHints() {
+  if (state.roundFinished) return false;
+  const maxH = getMaxHints();
+  if (state.revealedKeys.size >= maxH) return false;
+  return getAllowedHintDefs().some(d => !state.revealedKeys.has(d.key));
+}
+
 function revealHint(key) {
-  if (state.roundFinished || state.revealedKeys.has(key)) return;
+  if (!canOpenMoreHints() || state.revealedKeys.has(key)) return;
+  const def = HINT_DEFS.find(d => d.key === key);
+  if (!def || isHintSealed(def)) return;
   state.revealedKeys.add(key);
   state.lastOpenedKey = key;
   renderHints();
   renderStatus();
 }
 
+function pickNextHintDef() {
+  const unrevealed = getAllowedHintDefs().filter(d => !state.revealedKeys.has(d.key));
+  if (unrevealed.length === 0) return null;
+  if (rules.randomReveal) {
+    return unrevealed[Math.floor(Math.random() * unrevealed.length)];
+  }
+  return unrevealed[0];
+}
+
 function openNextRecommendedHint() {
-  if (state.roundFinished) return;
-  const nextDef = HINT_DEFS.find(d => !state.revealedKeys.has(d.key));
+  if (!canOpenMoreHints()) return;
+  const nextDef = pickNextHintDef();
   if (nextDef) {
     revealHint(nextDef.key);
-    // On mobile, gently scroll newly opened card into view if off-screen
     if (isMobileView() && !state.sheetOpen) {
       const card = hintsGrid.querySelector(`[data-hint-key="${nextDef.key}"]`);
       if (card) {
@@ -2578,8 +3359,8 @@ function openNextRecommendedHint() {
 }
 
 function openAllHints() {
-  if (state.roundFinished) return;
-  HINT_DEFS.forEach(d => state.revealedKeys.add(d.key));
+  if (state.roundFinished || rules.hintLimit > 0) return;
+  getAllowedHintDefs().forEach(d => state.revealedKeys.add(d.key));
   state.lastOpenedKey = null;
   renderHints();
   renderStatus();
@@ -2587,32 +3368,50 @@ function openAllHints() {
 
 function renderStatus() {
   const opened = state.revealedKeys.size;
+  const maxH = getMaxHints();
   const rank = evaluateRank(opened);
-  const remaining = IDOLS.length - state.eliminatedNames.size;
+  const pool = getPool();
+  const remaining = pool.length - state.eliminatedNames.size;
+  const canMore = canOpenMoreHints();
 
   openedCountEl.textContent = opened;
-  meterFillEl.style.width = `${(opened / HINT_DEFS.length) * 100}%`;
+  maxHintDisplayEl.textContent = maxH;
+  meterFillEl.style.width = `${Math.min(100, (opened / maxH) * 100)}%`;
 
   rankBadgeEl.textContent = rank.grade;
   rankBadgeEl.className = `rank-badge rank-${rank.grade}`;
   rankTitleEl.textContent = rank.title;
-  missCounterEl.textContent = `ミス: ${state.missCount}回`;
+  missCounterEl.textContent = rules.oneShot ? "一発勝負（ミス即終了）" : `ミス: ${state.missCount}回`;
 
-  const allOpen = opened >= HINT_DEFS.length;
-  nextHintBtn.disabled = allOpen || state.roundFinished;
-  openAllBtn.disabled = allOpen || state.roundFinished;
+  hintsPanelSub.textContent = rules.randomReveal
+    ? "ランダム開示縛り中（下のボタンで開示）"
+    : "タップで好きな項目を開示";
+
+  nextHintBtn.disabled = !canMore;
+  nextHintBtn.textContent = !canMore
+    ? (rules.hintLimit > 0 ? `上限到達 (${opened}/${maxH})` : "全ヒント開示済")
+    : (rules.randomReveal ? "🎲 ランダムに1つ開示" : "＋ 次のヒントを開く");
+
+  const disableOpenAll = !canMore || rules.hintLimit > 0;
+  openAllBtn.disabled = disableOpenAll;
+  openAllBtn.title = rules.hintLimit > 0 ? "ヒント上限縛り中は使用できません" : "";
   giveUpBtn.disabled = state.roundFinished;
 
-  mobileNextHintBtn.disabled = allOpen || state.roundFinished;
-  mobileNextHintBtn.textContent = allOpen ? "全ヒント開示済" : `＋ 次のヒント (${opened}/13)`;
-  mobileOpenAllBtn.disabled = allOpen || state.roundFinished;
+  mobileNextHintBtn.disabled = !canMore;
+  mobileNextHintBtn.textContent = !canMore
+    ? (rules.hintLimit > 0 ? `上限到達 (${opened}/${maxH})` : "全ヒント開示済")
+    : (rules.randomReveal ? `🎲 ランダム (${opened}/${maxH})` : `＋ 次のヒント (${opened}/${maxH})`);
+
+  mobileOpenAllBtn.disabled = disableOpenAll;
+  mobileOpenAllBtn.textContent = rules.hintLimit > 0 ? "すべて開示（上限中不可）" : "すべて開示する";
   mobileGiveUpBtn.disabled = state.roundFinished;
+
   openSheetBtn.disabled = state.roundFinished;
   openSheetBtn.textContent = `解答を選ぶ（残${remaining}）`;
 
   if (state.mode === "challenge") {
     const total = state.challengeHistory.reduce((s, h) => s + h.score, 0);
-    challengeProgressEl.textContent = `Q ${state.challengeIndex + 1}/5 ・ ${total}pt`;
+    challengeProgressEl.textContent = `Q ${state.challengeIndex + 1}/${state.challengeDeck.length} ・ ${total}pt`;
     challengeProgressEl.classList.add("show");
   } else {
     challengeProgressEl.classList.remove("show");
@@ -2621,21 +3420,25 @@ function renderStatus() {
 
 function renderHints() {
   const idol = state.currentIdol;
+  const limitReached = state.revealedKeys.size >= getMaxHints();
   hintsGrid.innerHTML = "";
   sheetHintsStrip.innerHTML = "";
 
   HINT_DEFS.forEach((def, idx) => {
     const isRevealed = state.revealedKeys.has(def.key);
+    const sealed = isHintSealed(def);
     const val = def.format(idol);
+    const lockedByRule = !isRevealed && (sealed || rules.randomReveal || limitReached);
 
     const card = document.createElement("div");
     card.dataset.hintKey = def.key;
     card.className = "hint-card"
       + (isRevealed ? " revealed" : "")
-      + (isRevealed && state.lastOpenedKey === def.key ? " just-opened" : "");
+      + (isRevealed && state.lastOpenedKey === def.key ? " just-opened" : "")
+      + (lockedByRule ? " locked" : "")
+      + (sealed ? " sealed" : "");
     card.setAttribute("role", "button");
-    card.setAttribute("tabindex", isRevealed ? "-1" : "0");
-    card.setAttribute("aria-label", isRevealed ? `${def.label}: ${val}` : `${def.label}のヒントを開く`);
+    card.setAttribute("tabindex", isRevealed || lockedByRule ? "-1" : "0");
 
     if (isRevealed) {
       const valHtml = def.key === "type"
@@ -2646,11 +3449,28 @@ function renderHints() {
         <div class="hint-back-value">${valHtml}</div>
       `;
 
-      // Also add to mobile Answer Sheet summary strip
       const chip = document.createElement("div");
       chip.className = "mini-hint-chip" + (state.lastOpenedKey === def.key ? " is-new" : "");
       chip.innerHTML = `<span>${def.label}</span><strong>${escapeHtml(val)}</strong>`;
       sheetHintsStrip.appendChild(chip);
+    } else if (sealed) {
+      card.innerHTML = `
+        <span class="hint-order">🔒 封印中</span>
+        <div class="hint-front-label">${def.label}</div>
+        <div class="hint-tap">縛りルールで封印</div>
+      `;
+    } else if (limitReached) {
+      card.innerHTML = `
+        <span class="hint-order">上限到達</span>
+        <div class="hint-front-label">${def.label}</div>
+        <div class="hint-tap">これ以上開けません</div>
+      `;
+    } else if (rules.randomReveal) {
+      card.innerHTML = `
+        <span class="hint-order">🎲 ランダム</span>
+        <div class="hint-front-label">${def.label}</div>
+        <div class="hint-tap">個別選択不可</div>
+      `;
     } else {
       card.innerHTML = `
         <span class="hint-order">HINT ${idx + 1}</span>
@@ -2669,7 +3489,6 @@ function renderHints() {
     hintsGrid.appendChild(card);
   });
 
-  // Scroll the mobile hint strip to show the newly added chip on the right
   if (state.sheetOpen) {
     sheetHintsStrip.scrollLeft = sheetHintsStrip.scrollWidth;
   }
@@ -2677,7 +3496,8 @@ function renderHints() {
 
 function renderIdolList() {
   const q = toHiragana(state.searchQuery);
-  const filtered = IDOLS.filter(idol => {
+  const pool = getPool();
+  const filtered = pool.filter(idol => {
     if (state.filterType !== "ALL" && idol.type !== state.filterType) return false;
     if (!q) return true;
     return toHiragana(idol.name).includes(q) || toHiragana(idol.kana).includes(q);
@@ -2724,19 +3544,26 @@ function handleGuess(guessedIdol) {
   if (state.roundFinished) return;
 
   if (guessedIdol.name === state.currentIdol.name) {
-    finishRound(false);
+    finishRound("correct");
   } else {
     state.missCount++;
     state.eliminatedNames.add(guessedIdol.name);
 
-    const nextDef = HINT_DEFS.find(d => !state.revealedKeys.has(d.key));
-    if (nextDef) {
-      state.revealedKeys.add(nextDef.key);
-      state.lastOpenedKey = nextDef.key;
-      const newVal = nextDef.format(state.currentIdol);
-      showToast(`惜しい！「${guessedIdol.name}」ではありません。ヒント【${nextDef.label}: ${newVal}】が開示されました。`);
+    if (rules.oneShot) {
+      finishRound("oneshot_fail", guessedIdol.name);
+      return;
+    }
+
+    if (canOpenMoreHints()) {
+      const nextDef = pickNextHintDef();
+      if (nextDef) {
+        state.revealedKeys.add(nextDef.key);
+        state.lastOpenedKey = nextDef.key;
+        const newVal = nextDef.format(state.currentIdol);
+        showToast(`惜しい！「${guessedIdol.name}」ではありません。ヒント【${nextDef.label}: ${newVal}】が開示されました。`);
+      }
     } else {
-      showToast(`惜しい！「${guessedIdol.name}」ではありません。もう一度考えてみましょう！`);
+      showToast(`惜しい！「${guessedIdol.name}」ではありません。残りの候補から推理しましょう！`);
     }
 
     renderHints();
@@ -2745,15 +3572,20 @@ function handleGuess(guessedIdol) {
   }
 }
 
-function finishRound(gaveUp) {
+// outcome: "correct" | "giveup" | "oneshot_fail" | "timeout"
+function finishRound(outcome, wrongGuessName = "") {
+  if (state.roundFinished) return;
   state.roundFinished = true;
+  stopTimer();
   hideToast();
   closeAnswerSheet();
 
+  const failed = outcome !== "correct";
   const openedCount = state.revealedKeys.size;
-  const rank = evaluateRank(openedCount, gaveUp);
+  const maxH = getMaxHints();
+  const rank = evaluateRank(openedCount, failed);
 
-  if (!gaveUp) {
+  if (!failed) {
     if (!savedStats.solved.includes(state.currentIdol.name)) {
       savedStats.solved.push(state.currentIdol.name);
     }
@@ -2771,16 +3603,18 @@ function finishRound(gaveUp) {
     state.challengeHistory.push({
       idol: state.currentIdol,
       openedCount,
+      maxH,
       missCount: state.missCount,
       grade: rank.grade,
       score: rank.score,
-      gaveUp
+      outcome
     });
   }
 
   renderStatus();
+  renderTimerUI();
   renderIdolList();
-  openRoundResultModal(rank, openedCount, gaveUp);
+  openRoundResultModal(rank, openedCount, maxH, outcome, wrongGuessName);
 }
 
 function shareToX(text) {
@@ -2790,10 +3624,17 @@ function shareToX(text) {
   window.open(`https://twitter.com/intent/tweet?${params.toString()}`, "_blank", "noopener,noreferrer");
 }
 
-function openRoundResultModal(rank, openedCount, gaveUp) {
+function openRoundResultModal(rank, openedCount, maxH, outcome, wrongGuessName) {
   const idol = state.currentIdol;
   const isChallenge = state.mode === "challenge";
-  const isLastChallenge = isChallenge && state.challengeIndex >= 4;
+  const totalQ = state.challengeDeck.length;
+  const isLastChallenge = isChallenge && state.challengeIndex >= totalQ - 1;
+  const ruleLabels = getActiveRuleLabels();
+
+  let titleLine = `正解！ ${rank.title}`;
+  if (outcome === "giveup") titleLine = "ギブアップ… 正解のアイドルは";
+  else if (outcome === "oneshot_fail") titleLine = `一発勝負失敗（「${wrongGuessName}」は不正解）… 正解は`;
+  else if (outcome === "timeout") titleLine = "タイムアップ！ 正解のアイドルは";
 
   const profileCells = HINT_DEFS.map(d => `
     <div class="profile-cell">
@@ -2803,8 +3644,12 @@ function openRoundResultModal(rank, openedCount, gaveUp) {
   `).join("");
 
   const nextBtnText = isChallenge
-    ? (isLastChallenge ? "5問チャレンジの総合結果を見る" : `次の問題へ（Q${state.challengeIndex + 2}/5）`)
+    ? (isLastChallenge ? `${totalQ}問チャレンジの総合結果を見る` : `次の問題へ（Q${state.challengeIndex + 2}/${totalQ}）`)
     : "次のアイドルに挑戦";
+
+  const rulesHtml = ruleLabels.length > 0
+    ? `<div class="result-rules-chips">${ruleLabels.map(l => `<span class="rule-chip">${escapeHtml(l)}</span>`).join("")}</div>`
+    : "";
 
   resultModalBody.innerHTML = `
     <div class="result-hero">
@@ -2812,12 +3657,13 @@ function openRoundResultModal(rank, openedCount, gaveUp) {
         <span class="rank-stamp-label">RANK</span>
         <span class="rank-stamp-grade">${rank.grade}</span>
       </div>
-      <div class="result-title">${gaveUp ? "ギブアップ… 正解のアイドルは" : `正解！ ${rank.title}`}</div>
+      <div class="result-title">${escapeHtml(titleLine)}</div>
       <div class="result-idol-name">${escapeHtml(idol.name)}</div>
       <div class="result-meta">
         <span class="type-chip type-${idol.type}">${idol.type}</span>
-        <span>ヒント ${openedCount}/13 ・ ミス ${state.missCount}回 ・ ${rank.score}pt</span>
+        <span>ヒント ${openedCount}/${maxH} ・ ミス ${state.missCount}回 ・ ${rank.score}pt</span>
       </div>
+      ${rulesHtml}
     </div>
 
     <div class="profile-table">${profileCells}</div>
@@ -2846,10 +3692,13 @@ function openRoundResultModal(rank, openedCount, gaveUp) {
   const shareBtn = document.getElementById("modalShareBtn");
   if (shareBtn) {
     shareBtn.addEventListener("click", () => {
-      const statusText = gaveUp
-        ? `「${idol.name}」でギブアップ…（ランクE）`
-        : `ヒント${openedCount}/13個で「${idol.name}」を正解！ランク【${rank.grade}】（${rank.title}）`;
-      shareToX(`【ミリシタ アイドルあてゲーム】\n${statusText}\n正解図鑑：${savedStats.solved.length}/52名\n#ミリシタ #ミリオンライブ`);
+      let statusText = `ヒント${openedCount}/${maxH}個で「${idol.name}」を正解！ランク【${rank.grade}】（${rank.title}）`;
+      if (outcome === "giveup") statusText = `「${idol.name}」でギブアップ…（ランクE）`;
+      else if (outcome === "oneshot_fail") statusText = `一発勝負で「${idol.name}」に失敗…（ランクE）`;
+      else if (outcome === "timeout") statusText = `時間切れで「${idol.name}」に解答できず…（ランクE）`;
+
+      const ruleLine = ruleLabels.length > 0 ? `\n縛り：${ruleLabels.join(" / ")}` : "";
+      shareToX(`【ミリシタ アイドルあてゲーム】\n${statusText}${ruleLine}\n正解図鑑：${savedStats.solved.length}/52名\n#ミリシタ #ミリオンライブ`);
     });
   }
 
@@ -2858,8 +3707,11 @@ function openRoundResultModal(rank, openedCount, gaveUp) {
 }
 
 function openChallengeSummaryModal() {
+  const totalQ = state.challengeHistory.length;
+  const maxScore = totalQ * 100;
   const totalScore = state.challengeHistory.reduce((s, h) => s + h.score, 0);
-  const totalRank = evaluateChallengeTotal(totalScore);
+  const totalRank = evaluateChallengeTotal(totalScore, totalQ);
+  const ruleLabels = getActiveRuleLabels();
 
   if (["SS", "S", "A"].includes(totalRank.grade)) {
     launchConfetti();
@@ -2873,12 +3725,16 @@ function openChallengeSummaryModal() {
         <span>${escapeHtml(h.idol.name)}</span>
       </div>
       <div class="summary-row-right">
-        <span>${h.openedCount}/13</span>
+        <span>${h.openedCount}/${h.maxH}</span>
         <span>${h.score}pt</span>
         <span class="mini-rank rank-${h.grade}">${h.grade}</span>
       </div>
     </div>
   `).join("");
+
+  const rulesHtml = ruleLabels.length > 0
+    ? `<div class="result-rules-chips">${ruleLabels.map(l => `<span class="rule-chip">${escapeHtml(l)}</span>`).join("")}</div>`
+    : "";
 
   resultModalBody.innerHTML = `
     <div class="result-hero">
@@ -2886,23 +3742,25 @@ function openChallengeSummaryModal() {
         <span class="rank-stamp-label">TOTAL</span>
         <span class="rank-stamp-grade">${totalRank.grade}</span>
       </div>
-      <div class="result-title">5問チャレンジ 総合結果</div>
-      <div class="result-idol-name">${totalScore} / 500 pt</div>
+      <div class="result-title">${totalQ}問チャレンジ 総合結果</div>
+      <div class="result-idol-name">${totalScore} / ${maxScore} pt</div>
       <div class="result-meta">${totalRank.title}</div>
+      ${rulesHtml}
     </div>
 
     <div class="challenge-summary-list">${rows}</div>
 
     <div class="modal-actions">
       <button class="btn btn-x" id="shareChallengeBtn" type="button">Xで結果をポスト</button>
-      <button class="btn btn-primary" id="retryChallengeBtn" type="button">もう一度5問</button>
+      <button class="btn btn-primary" id="retryChallengeBtn" type="button">もう一度${totalQ}問</button>
       <button class="btn btn-secondary" id="backToFreeBtn" type="button">フリーへ</button>
     </div>
   `;
 
   document.getElementById("shareChallengeBtn").addEventListener("click", () => {
     const grades = state.challengeHistory.map(h => h.grade).join(" / ");
-    shareToX(`【ミリシタ アイドルあてゲーム 5問チャレンジ】\n総合ランク【${totalRank.grade}】 ${totalScore}/500pt（${totalRank.title}）\n内訳：${grades}\n#ミリシタ #ミリオンライブ`);
+    const ruleLine = ruleLabels.length > 0 ? `\n縛り：${ruleLabels.join(" / ")}` : "";
+    shareToX(`【ミリシタ アイドルあてゲーム ${totalQ}問チャレンジ】\n総合ランク【${totalRank.grade}】 ${totalScore}/${maxScore}pt（${totalRank.title}）\n内訳：${grades}${ruleLine}\n#ミリシタ #ミリオンライブ`);
   });
   document.getElementById("retryChallengeBtn").addEventListener("click", () => startMode("challenge"));
   document.getElementById("backToFreeBtn").addEventListener("click", () => startMode("free"));
@@ -2910,12 +3768,80 @@ function openChallengeSummaryModal() {
 
 function closeModal() {
   resultModal.classList.remove("show");
-  document.body.classList.remove("modal-open");
+  if (!rulesModal.classList.contains("show")) {
+    document.body.classList.remove("modal-open");
+  }
+}
+
+// Rules Modal Logic
+function openRulesModal() {
+  draftRules = { ...rules };
+  closeAnswerSheet();
+  pauseTimer();
+  renderRulesModalUI();
+  rulesModal.classList.add("show");
+  document.body.classList.add("modal-open");
+}
+
+function closeRulesModal() {
+  rulesModal.classList.remove("show");
+  if (!resultModal.classList.contains("show")) {
+    document.body.classList.remove("modal-open");
+  }
+  resumeTimer();
+}
+
+function renderRulesModalUI() {
+  const setToggle = (id, active, disabledParent = false) => {
+    const el = document.getElementById(id);
+    el.classList.toggle("active", active);
+    el.classList.toggle("disabled-by-parent", disabledParent);
+    el.setAttribute("aria-checked", String(active));
+  };
+
+  setToggle("toggleOneShot", draftRules.oneShot);
+  setToggle("toggleNumericOnly", draftRules.numericOnly);
+  setToggle("toggleNoCV", draftRules.numericOnly || draftRules.noCV, draftRules.numericOnly);
+  setToggle("toggleRandomReveal", draftRules.randomReveal);
+
+  const syncSeg = (id, val) => {
+    document.querySelectorAll(`#${id} .seg-btn`).forEach(btn => {
+      btn.classList.toggle("active", String(btn.dataset.val) === String(val));
+    });
+  };
+  syncSeg("segHintLimit", draftRules.hintLimit);
+  syncSeg("segTimeLimit", draftRules.timeLimit);
+  syncSeg("segPoolType", draftRules.poolType);
+  syncSeg("segPoolGroup", draftRules.poolGroup);
+
+  const poolCount = getPool(draftRules).length;
+  const maxH = getMaxHints(draftRules);
+  const labelCount = getActiveRuleLabels(draftRules).length;
+  document.getElementById("poolPreviewBox").innerHTML = `
+    <span>出題対象：<strong>${poolCount}名</strong></span>
+    <span>使用可能ヒント：<strong>最大${maxH}個</strong>（縛り ${labelCount}個）</span>
+  `;
+}
+
+function applyPreset(name) {
+  if (name === "normal") {
+    draftRules = { ...DEFAULT_RULES };
+  } else if (name === "gachi") {
+    draftRules = { ...DEFAULT_RULES, oneShot: true, noCV: true, timeLimit: 30 };
+  } else if (name === "numeric") {
+    draftRules = { ...DEFAULT_RULES, numericOnly: true, randomReveal: true };
+  } else if (name === "hell") {
+    draftRules = { ...DEFAULT_RULES, oneShot: true, numericOnly: true, randomReveal: true, hintLimit: 3, timeLimit: 30 };
+  }
+  renderRulesModalUI();
 }
 
 function updateFilterTabsUI() {
   filterTabs.querySelectorAll(".filter-tab").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.type === state.filterType);
+    const t = btn.dataset.type;
+    const locked = rules.poolType !== "ALL" && t !== rules.poolType;
+    btn.disabled = locked;
+    btn.classList.toggle("active", t === state.filterType);
   });
 }
 
@@ -2972,22 +3898,79 @@ function launchConfetti() {
   requestAnimationFrame(tick);
 }
 
-// Event Listeners
+// Main Event Listeners
 document.getElementById("modeFreeBtn").addEventListener("click", () => startMode("free"));
 document.getElementById("modeChallengeBtn").addEventListener("click", () => startMode("challenge"));
 
 nextHintBtn.addEventListener("click", openNextRecommendedHint);
 openAllBtn.addEventListener("click", openAllHints);
-giveUpBtn.addEventListener("click", () => finishRound(true));
+giveUpBtn.addEventListener("click", () => finishRound("giveup"));
 
 mobileNextHintBtn.addEventListener("click", openNextRecommendedHint);
 mobileOpenAllBtn.addEventListener("click", openAllHints);
-mobileGiveUpBtn.addEventListener("click", () => finishRound(true));
+mobileGiveUpBtn.addEventListener("click", () => finishRound("giveup"));
 
 openSheetBtn.addEventListener("click", openAnswerSheet);
 closeSheetBtn.addEventListener("click", closeAnswerSheet);
 sheetBackdrop.addEventListener("click", closeAnswerSheet);
 document.getElementById("sheetHandleBar").addEventListener("click", closeAnswerSheet);
+
+// Rules Modal Events
+openRulesBtn.addEventListener("click", openRulesModal);
+document.getElementById("closeRulesBtn").addEventListener("click", closeRulesModal);
+rulesModal.addEventListener("click", (e) => {
+  if (e.target === rulesModal) closeRulesModal();
+});
+
+document.querySelectorAll(".preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+});
+
+const bindToggle = (id, key) => {
+  const el = document.getElementById(id);
+  const handler = () => {
+    if (key === "noCV" && draftRules.numericOnly) return;
+    draftRules[key] = !draftRules[key];
+    renderRulesModalUI();
+  };
+  el.addEventListener("click", handler);
+  el.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handler();
+    }
+  });
+};
+bindToggle("toggleOneShot", "oneShot");
+bindToggle("toggleNumericOnly", "numericOnly");
+bindToggle("toggleNoCV", "noCV");
+bindToggle("toggleRandomReveal", "randomReveal");
+
+const bindSeg = (id, key, isNum = false) => {
+  document.getElementById(id).addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    draftRules[key] = isNum ? Number(btn.dataset.val) : btn.dataset.val;
+    renderRulesModalUI();
+  });
+};
+bindSeg("segHintLimit", "hintLimit", true);
+bindSeg("segTimeLimit", "timeLimit", true);
+bindSeg("segPoolType", "poolType", false);
+bindSeg("segPoolGroup", "poolGroup", false);
+
+document.getElementById("resetRulesBtn").addEventListener("click", () => {
+  draftRules = { ...DEFAULT_RULES };
+  renderRulesModalUI();
+});
+
+document.getElementById("applyRulesBtn").addEventListener("click", () => {
+  rules = { ...draftRules };
+  persistRules();
+  rulesModal.classList.remove("show");
+  document.body.classList.remove("modal-open");
+  startMode(state.mode);
+});
 
 window.addEventListener("resize", () => {
   if (!isMobileView() && state.sheetOpen) {
@@ -3011,7 +3994,7 @@ clearSearchBtn.addEventListener("click", () => {
 
 filterTabs.addEventListener("click", (e) => {
   const btn = e.target.closest(".filter-tab");
-  if (!btn) return;
+  if (!btn || btn.disabled) return;
   state.filterType = btn.dataset.type;
   updateFilterTabsUI();
   renderIdolList();
